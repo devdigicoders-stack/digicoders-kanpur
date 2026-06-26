@@ -114,7 +114,11 @@ digicoders summer training kanpur
 <meta property="og:description"
     content="Join DigiCoders Technologies Kanpur for Summer Training, Industrial Training, Internship and Apprenticeship Programs with Live Projects, Certification and Placement Assistance.">
 
-<meta property="og:image" content="{{ asset('logo-light.png') }}">
+<meta property="og:image" content="{{ secure_asset('logo-dark.png') }}">
+<meta property="og:image:secure_url" content="{{ secure_asset('logo-dark.png') }}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="118">
 <meta property="og:site_name" content="DigiCoders Technologies">
 <meta property="og:locale" content="en_IN">
 
@@ -127,7 +131,7 @@ digicoders summer training kanpur
 <meta property="twitter:description"
     content="Learn Python, Java, PHP, Laravel, MERN Stack, Android, Flutter, AI and Data Science with Live Projects and Industry Expert Mentorship.">
 
-<meta property="twitter:image" content="{{ asset('logo-light.png') }}">
+<meta property="twitter:image" content="{{ secure_asset('logo-dark.png') }}">
 
 <!-- Additional SEO -->
 <meta name="theme-color" content="#0d6efd">
@@ -258,7 +262,7 @@ digicoders summer training kanpur
                             </ul>
                         </li>
                         <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/placement" target="_blank">Placements</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/our-expert" target="_blank">Our Team</a></li>
+                        <!-- <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/our-expert" target="_blank">Our Team</a></li> -->
                         <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/gallery" target="_blank">Gallery</a></li>
                         <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/contact" target="_blank">Contact</a></li>
                         <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/registration" target="_blank">Registration</a></li>
