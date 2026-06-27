@@ -246,7 +246,7 @@ digicoders summer training kanpur
                     <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 align-items-center">
                         <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
                         <li class="nav-item dropdown hover-dropdown">
-                            <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="javascript:void(0)">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="javascript:void(0)" data-bs-toggle="dropdown">
                                 Training <i class="bi bi-chevron-down small"></i>
                             </a>
                             <ul class="dropdown-menu border-0 shadow-sm rounded-3">
@@ -262,7 +262,7 @@ digicoders summer training kanpur
                             </ul>
                         </li>
                         <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/placement" target="_blank">Placements</a></li>
-                        <!-- <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/our-expert" target="_blank">Our Team</a></li> -->
+                        <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/our-expert" target="_blank">Our Team</a></li>
                         <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/gallery" target="_blank">Gallery</a></li>
                         <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/contact" target="_blank">Contact</a></li>
                         <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/registration" target="_blank">Registration</a></li>
@@ -4521,7 +4521,7 @@ digicoders summer training kanpur
     </script>
 
     <!-- Floating Action Buttons -->
-    <div class="floating-social-left">
+    <div class="floating-social-right">
         <a href="https://wa.me/916394296293" class="float-btn float-whatsapp" target="_blank" aria-label="WhatsApp">
             <i class="bi bi-whatsapp"></i>
         </a>
