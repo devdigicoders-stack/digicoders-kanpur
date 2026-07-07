@@ -491,7 +491,7 @@ digicoders summer training kanpur
     </section>
 
     <!-- TEAM SECTION -->
-    <!-- <section id="team">
+    <section id="team">
         <div class="container">
             <div class="section-header mx-auto text-center">
                 <span class="badge bg-orange-subtle text-orange px-3 py-2 rounded-pill mb-2 font-semibold">Expert Mentors</span>
@@ -500,19 +500,19 @@ digicoders summer training kanpur
                 <p class="text-secondary">Learn coding under the guidance of senior developers, system architects, and UI/UX engineering leads.</p>
             </div>
 
-          
-            <div class="swiper team-swiper" data-aos="fade-up">
+                      <div class="swiper team-swiper" data-aos="fade-up">
                 <div class="swiper-wrapper">
                
+                    <!-- Anurag -->
                     <div class="swiper-slide">
                         <div class="team-card">
                             <div class="team-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop&q=60" alt="Mr. Saurabh Kumar">
-                                <span class="team-designation-badge">Founder & Director</span>
+                                <img src="{{ asset('images/team/anurag-digicoders-kanpur.jpeg') }}" alt="Mr. Anurag Bajpai">
+                                <span class="team-designation-badge">Branch Head</span>
                             </div>
                             <div class="team-info">
-                                <h4 class="team-name">Mr. Saurabh Kumar</h4>
-                                <p class="team-role">Director & Business Analyst</p>
+                                <h4 class="team-name">Mr. Anurag Bajpai</h4>
+                                <p class="team-role">Branch Head (Kanpur)</p>
                                 <div class="team-social-links">
                                     <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
                                     <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
@@ -522,16 +522,16 @@ digicoders summer training kanpur
                         </div>
                     </div>
 
-                   
+                    <!-- Richa -->
                     <div class="swiper-slide">
                         <div class="team-card">
                             <div class="team-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=60" alt="Ms. Priyanka Gupta">
-                                <span class="team-designation-badge orange-badge">UI/UX Design Lead</span>
+                                <img src="{{ asset('images/team/richa-digicoders-kanpur.jpeg') }}" alt="Mrs. Richa Sachan">
+                                <span class="team-designation-badge orange-badge">HR Executive</span>
                             </div>
                             <div class="team-info">
-                                <h4 class="team-name">Ms. Priyanka Gupta</h4>
-                                <p class="team-role">Senior UI/UX Expert</p>
+                                <h4 class="team-name">Mrs. Richa Sachan</h4>
+                                <p class="team-role">HR - Executive</p>
                                 <div class="team-social-links">
                                     <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
                                     <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
@@ -541,16 +541,16 @@ digicoders summer training kanpur
                         </div>
                     </div>
 
-                  
+                    <!-- Shivani -->
                     <div class="swiper-slide">
                         <div class="team-card">
                             <div class="team-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&auto=format&fit=crop&q=60" alt="Mr. Amit Kumar">
-                                <span class="team-designation-badge green-badge">Laravel Tech Lead</span>
+                                <img src="{{ asset('images/team/shivani-digicoders-kanpur.jpeg') }}" alt="Mrs. Shivani">
+                                <span class="team-designation-badge green-badge">HR Executive</span>
                             </div>
                             <div class="team-info">
-                                <h4 class="team-name">Mr. Amit Kumar</h4>
-                                <p class="team-role">Head of Development</p>
+                                <h4 class="team-name">Mrs. Shivani</h4>
+                                <p class="team-role">HR - Executive</p>
                                 <div class="team-social-links">
                                     <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
                                     <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
@@ -560,16 +560,16 @@ digicoders summer training kanpur
                         </div>
                     </div>
 
-                
+                    <!-- Kamini -->
                     <div class="swiper-slide">
                         <div class="team-card">
                             <div class="team-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&auto=format&fit=crop&q=60" alt="Ms. Ritu Saxena">
-                                <span class="team-designation-badge">Mobile Apps Trainer</span>
+                                <img src="{{ asset('images/team/kamini-digicoders-kanpur.jpeg') }}" alt="Mrs. Kamini">
+                                <span class="team-designation-badge">HR Executive</span>
                             </div>
                             <div class="team-info">
-                                <h4 class="team-name">Ms. Ritu Saxena</h4>
-                                <p class="team-role">Flutter & Android Lead</p>
+                                <h4 class="team-name">Mrs. Kamini</h4>
+                                <p class="team-role">HR - Executive</p>
                                 <div class="team-social-links">
                                     <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
                                     <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
@@ -579,16 +579,16 @@ digicoders summer training kanpur
                         </div>
                     </div>
 
-                 
+                    <!-- Saleem -->
                     <div class="swiper-slide">
                         <div class="team-card">
                             <div class="team-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=60" alt="Mr. Vikash Singh">
-                                <span class="team-designation-badge orange-badge">MERN Stack Lead</span>
+                                <img src="{{ asset('images/team/saleem-digicoders-kanpur.jpeg') }}" alt="Mr. Mo Saleem">
+                                <span class="team-designation-badge orange-badge">Full Stack Developer</span>
                             </div>
                             <div class="team-info">
-                                <h4 class="team-name">Mr. Vikash Singh</h4>
-                                <p class="team-role">Senior Full Stack Trainer</p>
+                                <h4 class="team-name">Mr. Mo Saleem</h4>
+                                <p class="team-role">Full Stack Developer & Trainer</p>
                                 <div class="team-social-links">
                                     <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
                                     <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
@@ -598,15 +598,17 @@ digicoders summer training kanpur
                         </div>
                     </div>
 
+                    <!-- Duplicated Set for Smooth Continuous Loop -->
+                    <!-- Anurag (Duplicate) -->
                     <div class="swiper-slide">
                         <div class="team-card">
                             <div class="team-image-wrapper">
-                                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=60" alt="Ms. Shalini Mishra">
-                                <span class="team-designation-badge green-badge">Data Science Mentor</span>
+                                <img src="{{ asset('images/team/anurag-digicoders-kanpur.jpeg') }}" alt="Mr. Anurag Bajpai">
+                                <span class="team-designation-badge">Branch Head</span>
                             </div>
                             <div class="team-info">
-                                <h4 class="team-name">Ms. Shalini Mishra</h4>
-                                <p class="team-role">AI/ML & Python Specialist</p>
+                                <h4 class="team-name">Mr. Anurag Bajpai</h4>
+                                <p class="team-role">Branch Head (Kanpur)</p>
                                 <div class="team-social-links">
                                     <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
                                     <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
@@ -615,13 +617,89 @@ digicoders summer training kanpur
                             </div>
                         </div>
                     </div>
+
+                    <!-- Richa (Duplicate) -->
+                    <div class="swiper-slide">
+                        <div class="team-card">
+                            <div class="team-image-wrapper">
+                                <img src="{{ asset('images/team/richa-digicoders-kanpur.jpeg') }}" alt="Mrs. Richa Sachan">
+                                <span class="team-designation-badge orange-badge">HR Executive</span>
+                            </div>
+                            <div class="team-info">
+                                <h4 class="team-name">Mrs. Richa Sachan</h4>
+                                <p class="team-role">HR - Executive</p>
+                                <div class="team-social-links">
+                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
+                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
+                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Shivani (Duplicate) -->
+                    <div class="swiper-slide">
+                        <div class="team-card">
+                            <div class="team-image-wrapper">
+                                <img src="{{ asset('images/team/shivani-digicoders-kanpur.jpeg') }}" alt="Mrs. Shivani">
+                                <span class="team-designation-badge green-badge">HR Executive</span>
+                            </div>
+                            <div class="team-info">
+                                <h4 class="team-name">Mrs. Shivani</h4>
+                                <p class="team-role">HR - Executive</p>
+                                <div class="team-social-links">
+                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
+                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
+                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kamini (Duplicate) -->
+                    <div class="swiper-slide">
+                        <div class="team-card">
+                            <div class="team-image-wrapper">
+                                <img src="{{ asset('images/team/kamini-digicoders-kanpur.jpeg') }}" alt="Mrs. Kamini">
+                                <span class="team-designation-badge">HR Executive</span>
+                            </div>
+                            <div class="team-info">
+                                <h4 class="team-name">Mrs. Kamini</h4>
+                                <p class="team-role">HR - Executive</p>
+                                <div class="team-social-links">
+                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
+                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
+                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Saleem (Duplicate) -->
+                    <div class="swiper-slide">
+                        <div class="team-card">
+                            <div class="team-image-wrapper">
+                                <img src="{{ asset('images/team/saleem-digicoders-kanpur.jpeg') }}" alt="Mr. Mo Saleem">
+                                <span class="team-designation-badge orange-badge">Full Stack Developer</span>
+                            </div>
+                            <div class="team-info">
+                                <h4 class="team-name">Mr. Mo Saleem</h4>
+                                <p class="team-role">Full Stack Developer & Trainer</p>
+                                <div class="team-social-links">
+                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
+                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
+                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
-
                 
                 <div class="swiper-pagination" style="bottom: 10px;"></div>
             </div>
         </div>
-    </section> -->
+    </section>
 
   
 
@@ -4108,8 +4186,8 @@ digicoders summer training kanpur
             // Initialize Swiper for Team Slider (continuous linear marquee loop)
             if (typeof Swiper !== 'undefined') {
                 new Swiper('.team-swiper', {
-                    slidesPerView: 1,
-                    spaceBetween: 24,
+                    slidesPerView: 1.6,
+                    spaceBetween: 16,
                     loop: true,
                     speed: 5000,
                     autoplay: {
@@ -4123,16 +4201,20 @@ digicoders summer training kanpur
                     },
                     breakpoints: {
                         576: {
-                            slidesPerView: 2,
-                            spaceBetween: 24,
+                            slidesPerView: 2.2,
+                            spaceBetween: 16,
+                        },
+                        768: {
+                            slidesPerView: 3,
+                            spaceBetween: 20,
                         },
                         992: {
-                            slidesPerView: 3,
-                            spaceBetween: 30,
+                            slidesPerView: 4,
+                            spaceBetween: 24,
                         },
                         1200: {
-                            slidesPerView: 4,
-                            spaceBetween: 30,
+                            slidesPerView: 5,
+                            spaceBetween: 24,
                         }
                     }
                 });
