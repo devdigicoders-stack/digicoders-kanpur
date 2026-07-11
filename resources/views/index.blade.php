@@ -598,6 +598,25 @@ digicoders summer training kanpur
                         </div>
                     </div>
 
+                    <!-- Aditya Sharma -->
+                    <div class="swiper-slide">
+                        <div class="team-card">
+                            <div class="team-image-wrapper">
+                                <img src="{{ asset('images/team/aditya-sharma-digicoders-kanpur.jpeg') }}" alt="Mr. Aditya Sharma">
+                                <span class="team-designation-badge green-badge">Full Stack Developer</span>
+                            </div>
+                            <div class="team-info">
+                                <h4 class="team-name">Mr. Aditya Sharma</h4>
+                                <p class="team-role">Full Stack Developer & Trainer</p>
+                                <div class="team-social-links">
+                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
+                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
+                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Duplicated Set for Smooth Continuous Loop -->
                     <!-- Anurag (Duplicate) -->
                     <div class="swiper-slide">
@@ -684,6 +703,25 @@ digicoders summer training kanpur
                             </div>
                             <div class="team-info">
                                 <h4 class="team-name">Mr. Mo Saleem</h4>
+                                <p class="team-role">Full Stack Developer & Trainer</p>
+                                <div class="team-social-links">
+                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
+                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
+                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aditya Sharma (Duplicate) -->
+                    <div class="swiper-slide">
+                        <div class="team-card">
+                            <div class="team-image-wrapper">
+                                <img src="{{ asset('images/team/aditya-sharma-digicoders-kanpur.jpeg') }}" alt="Mr. Aditya Sharma">
+                                <span class="team-designation-badge green-badge">Full Stack Developer</span>
+                            </div>
+                            <div class="team-info">
+                                <h4 class="team-name">Mr. Aditya Sharma</h4>
                                 <p class="team-role">Full Stack Developer & Trainer</p>
                                 <div class="team-social-links">
                                     <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
@@ -814,7 +852,6 @@ digicoders summer training kanpur
                 </p>
             </div>
 
-            <!-- Foundation Course Banner -->
             <div class="glass-card p-4 mb-5 border-green" data-aos="fade-up">
                 <div class="row align-items-center">
                     <div class="col-lg-4 mb-3 mb-lg-0">
