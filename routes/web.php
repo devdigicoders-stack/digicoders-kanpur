@@ -1,7 +1,157 @@
 <?php
 
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('index');
 });
+
+Route::get('/blog', function () {
+    return view('blog');
+})->name('blog');
+
+Route::get('/blog/{slug}', function ($slug) {
+    $blogs = Cache::remember('blogs_list', 3600, function () {
+        $urls = [
+            'http://localhost/thedigicoders-com/api/blogs?location=kanpur',
+            'https://thedigicoders.com/api/blogs',
+            'http://thedigicoders.com/api/blogs',
+        ];
+        foreach ($urls as $url) {
+            try {
+                $response = Http::withoutVerifying()->timeout(3)->get($url);
+                if ($response->successful()) {
+                    return $response->json();
+                }
+            } catch (Exception $e) {
+                // Ignore and try next
+            }
+        }
+
+        return [];
+    });
+
+    $blog = null;
+    $activeBlogs = [];
+    $kanpurBlogs = [];
+
+    if (is_array($blogs)) {
+        // Filter active blogs
+        $activeBlogs = array_filter($blogs, function ($item) {
+            return isset($item['status']) && ($item['status'] === 'true' || $item['status'] === true);
+        });
+
+        // Filter Kanpur active blogs
+        $kanpurBlogs = array_filter($activeBlogs, function ($item) {
+            $locationVal = strtolower($item['location'] ?? $item['city'] ?? $item['branch'] ?? '');
+
+            return str_contains($locationVal, 'kanpur');
+        });
+
+        // Search in Kanpur blogs first
+        foreach ($kanpurBlogs as $item) {
+            if (isset($item['url']) && $item['url'] === $slug) {
+                $blog = $item;
+                break;
+            }
+        }
+
+        // Fallback to any active blog
+        if (!$blog) {
+            foreach ($activeBlogs as $item) {
+                if (isset($item['url']) && $item['url'] === $slug) {
+                    $blog = $item;
+                    break;
+                }
+            }
+        }
+    }
+
+    if (!$blog) {
+        abort(404);
+    }
+
+    // Determine category based on content & title keywords
+    $searchString = strtolower(($blog['title'] ?? '') . ' ' . ($blog['content'] ?? ''));
+    $category = 'trends';
+    if (str_contains($searchString, 'mern') || str_contains($searchString, 'react') || str_contains($searchString, 'node') || str_contains($searchString, 'express') || str_contains($searchString, 'mongodb')) {
+        $category = 'mern';
+    } elseif (str_contains($searchString, 'php') || str_contains($searchString, 'laravel') || str_contains($searchString, 'codeigniter')) {
+        $category = 'laravel';
+    } elseif (str_contains($searchString, 'python') || str_contains($searchString, 'django') || str_contains($searchString, 'flask') || str_contains($searchString, 'machine learning') || str_contains($searchString, 'data science')) {
+        $category = 'python';
+    } elseif (str_contains($searchString, 'android') || str_contains($searchString, 'flutter') || str_contains($searchString, 'mobile app') || str_contains($searchString, 'kotlin') || str_contains($searchString, 'java')) {
+        $category = 'android';
+    }
+
+    $badgeClass = match ($category) {
+        'mern' => 'tag-green',
+        'laravel' => 'tag-orange',
+        'python' => 'tag-blue',
+        'android' => 'tag-green',
+        default => 'tag-orange',
+    };
+
+    $categoryLabel = match ($category) {
+        'mern' => 'MERN Stack',
+        'laravel' => 'PHP & Laravel',
+        'python' => 'Python Dev',
+        'android' => 'Android & Flutter',
+        default => 'Tech Trends',
+    };
+
+    // Pre-format dates and SEO meta fields
+    $cleanTitle = strip_tags($blog['title'] ?? '');
+    $seoTitle = !empty($blog['seo_title']) ? strip_tags($blog['seo_title']) : ($cleanTitle . ' | DigiCoders Technologies Kanpur');
+
+    $cleanContent = strip_tags($blog['content'] ?? '');
+    $seoDescription = !empty($blog['seo_description']) ? strip_tags($blog['seo_description']) : mb_substr($cleanContent, 0, 160);
+    $seoKeywords = !empty($blog['seo_keyword']) ? strip_tags($blog['seo_keyword']) : 'web development trends, coding guides, programming tutorials, DigiCoders, summer training, industrial training, apprenticeship training, internship training, diploma cs it, btech cs it, bca, mca, electronics, mechanical, civil, autocad';
+    $blogImage = $blog['img'] ?? 'https://thedigicoders.com/public/uploads/blog/default.png';
+    $formattedDate = isset($blog['date']) ? date('F d, Y', strtotime($blog['date'])) : '';
+
+    $datePublished = !empty($blog['created_at']) ? date('Y-m-d', strtotime($blog['created_at'])) : (isset($blog['date']) ? date('Y-m-d', strtotime($blog['date'])) : date('Y-m-d'));
+    $dateModified = !empty($blog['updated_at']) ? date('Y-m-d', strtotime($blog['updated_at'])) : $datePublished;
+
+    $tagArray = array_map('trim', explode(',', $seoKeywords));
+    $tagArray = array_slice($tagArray, 0, 8);
+
+    // Extract FAQs from content
+    $faqs = [];
+    if (!empty($blog['content'])) {
+        preg_match_all('/<(h[2-4]|strong|p)[^>]*>([^<]+\?)\s*<\/\1>\s*<p[^>]*>(.*?)<\/p>/is', $blog['content'], $matches, PREG_SET_ORDER);
+        foreach ($matches as $match) {
+            $faqs[] = [
+                'question' => trim(strip_tags($match[2])),
+                'answer' => trim(strip_tags($match[3])),
+            ];
+        }
+    }
+
+    // Get recent blogs (exclude current)
+    $recentPool = count($kanpurBlogs) > 1 ? $kanpurBlogs : $activeBlogs;
+    $recentBlogs = array_filter($recentPool, function ($item) use ($blog) {
+        return $item['id'] !== $blog['id'];
+    });
+    $recentBlogs = array_slice($recentBlogs, 0, 5);
+
+    return view('blog-details', [
+        'blog' => $blog,
+        'recentBlogs' => $recentBlogs,
+        'slug' => $slug,
+        'category' => $category,
+        'badgeClass' => $badgeClass,
+        'categoryLabel' => $categoryLabel,
+        'seoTitle' => $seoTitle,
+        'seoDescription' => $seoDescription,
+        'seoKeywords' => $seoKeywords,
+        'blogImage' => $blogImage,
+        'formattedDate' => $formattedDate,
+        'datePublished' => $datePublished,
+        'dateModified' => $dateModified,
+        'tagArray' => $tagArray,
+        'faqs' => $faqs,
+    ]);
+})->name('blog.details');

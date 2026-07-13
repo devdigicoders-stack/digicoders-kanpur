@@ -193,87 +193,7 @@ digicoders summer training kanpur
         <div class="aurora-sphere sphere-green" id="sphereGreen"></div>
     </div>
 
-    <!-- TOP BAR -->
-    <div class="top-bar">
-        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-2 py-1">
-            <div class="d-flex align-items-center gap-3 flex-wrap text-dark small font-semibold">
-                <span class="d-flex align-items-center gap-1 text-dark">
-                    <i class="bi bi-geo-alt-fill text-blue"></i> Yashoda Nagar, Kanpur, Uttar Pradesh
-                </span>
-                <span class="d-flex align-items-center gap-1 text-dark">
-                    <i class="bi bi-telephone-fill text-blue"></i> <a href="tel:+916394296293" class="text-dark">+91
-                        63942 96293</a>
-                </span>
-                <span class="d-flex align-items-center gap-1 text-dark">
-                    <i class="bi bi-envelope-fill text-blue"></i> <a href="mailto:digicoderstech@gmail.com"
-                        class="text-dark">digicoderstech@gmail.com</a>
-                </span>
-            </div>
-            <div class="d-flex align-items-center gap-3 flex-wrap">
-                <span class="badge-admissions d-inline-flex align-items-center gap-1">
-                    <i class="bi bi-rocket-takeoff-fill"></i> Admissions Open for 2026 – Enroll Now!
-                </span>
-                <div class="social-icons">
-                    <a href="https://www.whatsapp.com/channel/0029VaDTIxW5EjxzOyubYT3l" target="_blank" class="social-icon-box whatsapp"
-                        aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="social-icon-box" aria-label="Instagram"><i
-                            class="bi bi-instagram"></i></a>
-                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="social-icon-box" aria-label="Facebook"><i
-                            class="bi bi-facebook"></i></a>
-                    <a href="https://www.youtube.com/@digicoders" target="_blank" class="social-icon-box" aria-label="YouTube"><i
-                            class="bi bi-youtube"></i></a>
-                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="social-icon-box" aria-label="LinkedIn"><i
-                            class="bi bi-linkedin"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg sticky-top sticky-navbar">
-        <div class="container">
-            <div class="navbar-container-glass">
-                <a class="navbar-brand d-flex align-items-center" href="#home" aria-label="DigiCoders Home">
-                    <img src="{{ asset('logo-light.png') }}" alt="DigiCoders Technologies Logo" height="52"
-                        class="d-inline-block align-top">
-                </a>
-                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="mainNavbar">
-                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-1 align-items-center">
-                        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
-                        <li class="nav-item dropdown hover-dropdown">
-                            <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="javascript:void(0)" data-bs-toggle="dropdown">
-                                Training <i class="bi bi-chevron-down small"></i>
-                            </a>
-                            <ul class="dropdown-menu border-0 shadow-sm rounded-3">
-                                <li><a class="dropdown-item" href="https://thedigicoders.com/home/vocationaltraining" target="_blank" rel="noopener noreferrer">Vocational Training</a></li>
-                                <li><a class="dropdown-item" href="https://thedigicoders.com/home/summertraining" target="_blank" rel="noopener noreferrer">Summer Training</a></li>
-                                <li><a class="dropdown-item" href="https://thedigicoders.com/home/wintertraining" target="_blank" rel="noopener noreferrer">Winter Training</a></li>
-                                <li><a class="dropdown-item" href="https://thedigicoders.com/home/industrialtraining" target="_blank" rel="noopener noreferrer">Industrial Training</a></li>
-                                <li><a class="dropdown-item" href="https://thedigicoders.com/home/apprenticeshiptraining" target="_blank" rel="noopener noreferrer">Apprenticeship Training</a></li>
-                                <li><a class="dropdown-item" href="https://thedigicoders.com/home/internshiptraining" target="_blank" rel="noopener noreferrer">Internship Training</a></li>
-                                <li><a class="dropdown-item" href="https://thedigicoders.com/home/projecttraining" target="_blank" rel="noopener noreferrer">Project Training</a></li>
-                                <li><a class="dropdown-item" href="https://thedigicoders.com/home/syllabustraining" target="_blank" rel="noopener noreferrer">Syllabus Training</a></li>
-                                <li><a class="dropdown-item" href="https://thedigicoders.com/home/facultytraining" target="_blank" rel="noopener noreferrer">Faculty Training</a></li>
-                            </ul>
-                        </li>
-                        <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/placement" target="_blank">Placements</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/our-expert" target="_blank">Our Team</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/gallery" target="_blank">Gallery</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/contact" target="_blank">Contact</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/registration" target="_blank">Registration</a></li>
-                    </ul>
-                    <a href="https://thedigicoders.com/registration" target="_blank" class="btn btn-enquiry">
-                        Enroll Now <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </nav>
+    @include('layouts.header')
 
     <!-- HERO SECTION -->
     <section id="home" class="overflow-hidden">
@@ -3334,10 +3254,11 @@ digicoders summer training kanpur
     <section id="faq">
         <div class="container">
             <div class="section-header mx-auto text-center">
-                <span class="badge bg-blue-subtle text-blue px-3 py-2 rounded-pill mb-2 font-semibold">Frequently
-                    Asked Questions</span>
+                <span class="badge bg-blue-subtle text-blue px-3 py-2 rounded-pill mb-2 font-semibold">Need Help
+                    Or Have Questions?</span>
                 <br>
-                <h2 class="section-title center">20 SEO FAQs Answered</h2>
+                <h2 class="section-title center">Frequently
+                    Asked Questions</h2>
                 <p class="text-secondary">Find clear answers to standard queries about our syllabus, placement system,
                     and client project works.</p>
             </div>
@@ -3767,6 +3688,12 @@ digicoders summer training kanpur
                 </div>
                 <!-- Pagination -->
                 <div class="blogs-swiper-pagination text-center mt-4"></div>
+                <!-- View All Blogs Button -->
+                <div class="text-center mt-5">
+                    <a href="{{ url('/blog') }}" class="btn btn-premium px-4 py-2 font-bold">
+                        View All Blogs <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
             </div>
 
             <!-- Error fallback state (initially hidden) -->
@@ -3778,8 +3705,7 @@ digicoders summer training kanpur
                     <h5 class="fw-bold mb-3">Unable to Load Blog Posts</h5>
                     <p class="text-secondary mb-4">We are currently updating our database. You can read our live
                         blog posts directly on the main site.</p>
-                    <a href="https://thedigicoders.com/blog" class="btn btn-sm btn-premium" target="_blank"
-                        rel="noopener noreferrer">Visit DigiCoders Blog</a>
+                    <a href="{{ url('/blog') }}" class="btn btn-sm btn-premium">Visit DigiCoders Blog</a>
                 </div>
             </div>
         </div>
@@ -3795,6 +3721,7 @@ digicoders summer training kanpur
                 const errorFallback = document.getElementById('blogs-error-fallback');
 
                 const endpoints = [
+                    'http://localhost/thedigicoders-com/api/blogs?location=kanpur',
                     'https://thedigicoders.com/api/blogs',
                     'http://thedigicoders.com/api/blogs',
                     'http://localhost/thedigicoders-com/api/blogs'
@@ -3851,6 +3778,7 @@ digicoders summer training kanpur
                         // Use meta_description or fallback to excerpt of stripped content
                         const cleanDesc = item.meta_description || item.content.replace(/<\/?[^>]+(>|$)/g, "").substring(0, 130) + '...';
 
+                        const detailUrl = `{{ url('/blog') }}/${item.url}`;
                         slide.innerHTML = `
                                             <div class="blog-premium-card">
                                                 <div class="blog-card-img-wrap">
@@ -3861,15 +3789,13 @@ digicoders summer training kanpur
                                                 </div>
                                                 <div class="blog-card-body">
                                                     <h4 class="blog-card-title" title="${cleanTitle}">
-                                                        <a href="https://thedigicoders.com/blog-details/${item.url}" target="_blank" rel="noopener noreferrer">${cleanTitle}</a>
+                                                        <a href="${detailUrl}">${cleanTitle}</a>
                                                     </h4>
                                                     <p class="blog-card-desc">${cleanDesc}</p>
                                                     <div class="blog-card-footer">
                                                         <span class="text-secondary text-xs">${formatDate(item.date)}</span>
-                                                        <a href="https://thedigicoders.com/blog-details/${item.url}" 
-                                                           class="blog-card-btn" 
-                                                           target="_blank" 
-                                                           rel="noopener noreferrer">
+                                                        <a href="${detailUrl}" 
+                                                           class="blog-card-btn">
                                                             Read Post <i class="bi bi-arrow-right"></i>
                                                         </a>
                                                     </div>
@@ -4060,68 +3986,7 @@ digicoders summer training kanpur
     </section>
 
     
-<!-- FOOTER -->
-    <footer class="glass-footer">
-        <div class="container">
-            <div class="row g-4 mb-5">
-                <div class="col-lg-4">
-                    <img src="{{ asset('logo-dark.png') }}" alt="DigiCoders Logo dark style" height="42" class="mb-3">
-                    <p class="small text-secondary">Kanpur's leading technical industrial coding hub. Empowering
-                        students, developers, and professionals through production training, verified experience
-                        letters, and assured MNC placement.</p>
-                </div>
-                <div class="col-sm-6 col-lg-3">
-                    <h5 class="text-white h6 mb-3 font-bold position-relative pb-2">
-                        Popular Training
-                        <span class="footer-heading-line footer-heading-line-secondary"></span>
-                    </h5>
-                    <ul class="list-unstyled d-flex flex-column gap-3 small mt-3">
-                        <li><a href="https://thedigicoders.com/courses/best-summer-training-on-mern" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-chevron-right text-orange" style="font-size: 0.75rem;"></i> MERN Stack</a></li>
-                        <li><a href="https://thedigicoders.com/courses/best-summer-training-on-php-laravel" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-chevron-right text-orange" style="font-size: 0.75rem;"></i> PHP Laravel</a></li>
-                        <li><a href="https://thedigicoders.com/courses/best-summer-training-on-python" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-chevron-right text-orange" style="font-size: 0.75rem;"></i> Python Dev</a></li>
-                        <li><a href="https://thedigicoders.com/courses/best-summer-training-on-android" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-chevron-right text-orange" style="font-size: 0.75rem;"></i> Android Dev</a></li>
-                        <li><a href="https://thedigicoders.com/summer-training" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-chevron-right text-orange" style="font-size: 0.75rem;"></i> Summer Training</a></li>
-                        <li><a href="https://thedigicoders.com/apprenticeship-training" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-chevron-right text-orange" style="font-size: 0.75rem;"></i> Apprenticeship Training</a></li>
-                    </ul>
-                </div>
-                <div class="col-sm-6 col-lg-2">
-                    <h5 class="text-white h6 mb-3 font-bold position-relative pb-2">
-                        Quick Links
-                        <span class="footer-heading-line footer-heading-line-primary"></span>
-                    </h5>
-                    <ul class="list-unstyled d-flex flex-column gap-3 small mt-3">
-                        <li><a href="https://student.thedigicoders.com/" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-link-45deg text-blue" style="font-size: 1rem;"></i> Student Portal</a></li>
-                        <li><a href="https://thedigicoders.com/blog" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-link-45deg text-blue" style="font-size: 1rem;"></i> Blog Articles</a></li>
-                        <li><a href="https://thedigicoders.com/placement" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-link-45deg text-blue" style="font-size: 1rem;"></i> Placements</a></li>
-                        <li><a href="https://thedigicoders.com/verify-certificate" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-link-45deg text-blue" style="font-size: 1rem;"></i> Verify Certificate</a></li>
-                        <li><a href="https://thedigicoders.com/about" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-link-45deg text-blue" style="font-size: 1rem;"></i> About Us</a></li>
-                        <li><a href="https://thedigicoders.com/contact" target="_blank" rel="noopener noreferrer" class="footer-premium-link"><i class="bi bi-link-45deg text-blue" style="font-size: 1rem;"></i> Contact Us</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-3">
-                    <h5 class="text-white h6 mb-3 font-montserrat font-bold position-relative pb-2">
-                        Connect With Us
-                        <span class="footer-heading-line footer-heading-line-green"></span>
-                    </h5>
-                    <p class="small text-secondary mb-4">Follow our social media channels to stay updated with the latest job notifications, course announcements, and tech insights.</p>
-                    <div class="d-flex flex-wrap gap-3 justify-content-start">
-                        <a href="https://wa.me/916394296293" target="_blank" class="social-icon-box" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
-                        <a href="https://www.facebook.com/digicoders" target="_blank" class="social-icon-box" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                        <a href="https://www.instagram.com/digicoders" target="_blank" class="social-icon-box" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                        <a href="https://www.linkedin.com/company/digicoders-technologies" target="_blank" class="social-icon-box" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-                        <a href="https://www.youtube.com/c/digicoders" target="_blank" class="social-icon-box" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="border-top border-secondary pt-4 text-center">
-                <p class="small text-secondary mb-0">&copy; {{ date('Y') }} DigiCoders Technologies Pvt. Ltd. - Kanpur.
-                    All rights reserved.</p>
-                <p class="text-secondary small mt-1" style="font-size: 11px;">ISO 9001:2015 Certified Corporate Training
-                    Center. Yashoda Nagar Branch, Kanpur, UP.</p>
-            </div>
-        </div>
-    </footer>
+    @include('layouts.footer')
 
     <!-- POPUP MODAL: APPLY FORM -->
     <div class="modal fade" id="applyModal" tabindex="-1" aria-labelledby="applyModalLabel" aria-hidden="true">
@@ -4217,6 +4082,15 @@ digicoders summer training kanpur
                     easing: 'ease-out-cubic',
                     once: true,
                     offset: 50
+                });
+            }
+
+            // Fallback: If AOS library is not loaded, force show all elements immediately so they aren't hidden
+            if (typeof AOS === 'undefined') {
+                document.querySelectorAll('[data-aos]').forEach(function(el) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'none';
+                    el.style.transition = 'none';
                 });
             }
 
@@ -4420,15 +4294,27 @@ digicoders summer training kanpur
         // UI Logic (Preloader and Back to Top)
         document.addEventListener("DOMContentLoaded", () => {
             // Preloader Logic
-            window.addEventListener('load', () => {
+            const hidePreloader = () => {
                 const preloader = document.getElementById('premium-preloader');
-                if (preloader) {
+                if (preloader && !preloader.classList.contains('fade-out')) {
                     preloader.classList.add('fade-out');
-                    setTimeout(() => {
+                     setTimeout(() => {
                         preloader.style.display = 'none';
+                        if (typeof AOS !== 'undefined' && typeof AOS.refresh === 'function') {
+                            AOS.refresh();
+                        }
+                        window.dispatchEvent(new Event('scroll'));
                     }, 500);
                 }
-            });
+            };
+
+            if (document.readyState === 'complete') {
+                hidePreloader();
+            } else {
+                window.addEventListener('load', hidePreloader);
+                // Fallback: hide preloader after 2.5 seconds anyway to ensure content displays
+                setTimeout(hidePreloader, 2500);
+            }
 
             // Premium SVG Back to Top Logic
             const backToTopBtn = document.getElementById("backToTopBtn");
@@ -4639,24 +4525,7 @@ digicoders summer training kanpur
     }
     </script>
 
-    <!-- Floating Action Buttons -->
-    <div class="floating-social-right">
-        <a href="https://wa.me/916394296293" class="float-btn float-whatsapp" target="_blank" aria-label="WhatsApp">
-            <i class="bi bi-whatsapp"></i>
-        </a>
-        <a href="tel:+916394296293" class="float-btn float-call" aria-label="Call Us">
-            <i class="bi bi-telephone-fill"></i>
-        </a>
-    </div>
 
-    <div id="backToTopBtn" class="premium-back-to-top" aria-label="Back to Top">
-        <svg class="progress-circle svg-content" width="100%" height="100%" viewBox="-1 -1 102 102">
-            <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
-        </svg>
-        <div class="progress-text">
-            <span id="scrollPercentText">0</span><span class="percent-sign">%</span>
-        </div>
-    </div>
     <script>
     document.addEventListener('DOMContentLoaded', function() {
         // Fix for 45 Days (Vocational) and 6 Months (Professional) syllabus buttons acting as an accordion
@@ -4669,8 +4538,16 @@ digicoders summer training kanpur
                     // When one is shown, hide all other open collapses within the SAME tab pane
                     collapses.forEach(function(otherCollapse) {
                         if (otherCollapse !== collapseEl && otherCollapse.classList.contains('show')) {
-                            // Using bootstrap API to hide
-                            bootstrap.Collapse.getInstance(otherCollapse).hide();
+                            // Using bootstrap API to hide safely (avoid null/undefined instance crashes)
+                            if (typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
+                                let instance = bootstrap.Collapse.getInstance(otherCollapse);
+                                if (!instance) {
+                                    instance = new bootstrap.Collapse(otherCollapse, { toggle: false });
+                                }
+                                if (instance) {
+                                    instance.hide();
+                                }
+                            }
                         }
                     });
                 });
