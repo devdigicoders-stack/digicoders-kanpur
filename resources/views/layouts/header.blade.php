@@ -57,12 +57,12 @@
                             <li><a class="dropdown-item" href="https://thedigicoders.com/home/facultytraining" target="_blank" rel="noopener noreferrer">Faculty Training</a></li>
                         </ul>
                     </li>
-                    <li class="nav-item"><a class="nav-link {{ Request::is('blog') || Request::is('blog/*') ? 'active' : '' }}" href="{{ url('/blog') }}">Blogs</a></li>
                     <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/placement" target="_blank">Placements</a></li>
                     <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/our-expert" target="_blank">Our Team</a></li>
                     <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/gallery" target="_blank">Gallery</a></li>
                     <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/contact" target="_blank">Contact</a></li>
                     <li class="nav-item"><a class="nav-link" href="https://thedigicoders.com/registration" target="_blank">Registration</a></li>
+                    <li class="nav-item"><a class="nav-link {{ Request::is('blog') || Request::is('blog/*') || Request::is('blogs') || Request::is('blogs/*') ? 'active' : '' }}" href="{{ url('/blogs') }}">Blogs</a></li>
                 </ul>
                 <a href="https://thedigicoders.com/registration" target="_blank" class="btn btn-enquiry">
                     Enroll Now <i class="bi bi-arrow-right"></i>

@@ -3690,7 +3690,7 @@ digicoders summer training kanpur
                 <div class="blogs-swiper-pagination text-center mt-4"></div>
                 <!-- View All Blogs Button -->
                 <div class="text-center mt-5">
-                    <a href="{{ url('/blog') }}" class="btn btn-premium px-4 py-2 font-bold">
+                    <a href="{{ url('/blogs') }}" class="btn btn-premium px-4 py-2 font-bold">
                         View All Blogs <i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
@@ -3705,7 +3705,7 @@ digicoders summer training kanpur
                     <h5 class="fw-bold mb-3">Unable to Load Blog Posts</h5>
                     <p class="text-secondary mb-4">We are currently updating our database. You can read our live
                         blog posts directly on the main site.</p>
-                    <a href="{{ url('/blog') }}" class="btn btn-sm btn-premium">Visit DigiCoders Blog</a>
+                    <a href="{{ url('/blogs') }}" class="btn btn-sm btn-premium">Visit DigiCoders Blog</a>
                 </div>
             </div>
         </div>
@@ -3778,7 +3778,7 @@ digicoders summer training kanpur
                         // Use meta_description or fallback to excerpt of stripped content
                         const cleanDesc = item.meta_description || item.content.replace(/<\/?[^>]+(>|$)/g, "").substring(0, 130) + '...';
 
-                        const detailUrl = `{{ url('/blog') }}/${item.url}`;
+                        const detailUrl = `{{ url('/blogs') }}/${item.url}`;
                         slide.innerHTML = `
                                             <div class="blog-premium-card">
                                                 <div class="blog-card-img-wrap">

@@ -1673,7 +1673,7 @@ section {
 
 /* Hover dropdown for desktop */
 @media (min-width: 992px) {
-    .hover-dropdown:hover > .dropdown-menu {
+    .hover-dropdown:hover>.dropdown-menu {
         display: block;
         margin-top: 0;
     }
@@ -1725,9 +1725,17 @@ section {
     border-radius: 2px;
 }
 
-.footer-heading-line-secondary { background-color: var(--secondary); }
-.footer-heading-line-primary { background-color: var(--primary); }
-.footer-heading-line-green { background-color: var(--green); }
+.footer-heading-line-secondary {
+    background-color: var(--secondary);
+}
+
+.footer-heading-line-primary {
+    background-color: var(--primary);
+}
+
+.footer-heading-line-green {
+    background-color: var(--green);
+}
 
 .footer-premium-link {
     color: #94a3b8;
@@ -1826,13 +1834,27 @@ section {
 }
 
 @keyframes spin-loader {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 @keyframes pulse-loader {
-    0%, 100% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(0.85); opacity: 0.7; }
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(0.85);
+        opacity: 0.7;
+    }
 }
 
 /* --- FLOATING ACTION BUTTONS --- */
@@ -1856,7 +1878,7 @@ section {
     color: #fff;
     font-size: 1.4rem;
     text-decoration: none;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     position: relative;
     border: none;
@@ -1881,24 +1903,33 @@ section {
 .float-whatsapp {
     background: linear-gradient(135deg, #25D366, #128C7E);
 }
+
 .float-whatsapp:hover {
     box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
 }
-.float-whatsapp:hover::before { border-color: #25D366; }
+
+.float-whatsapp:hover::before {
+    border-color: #25D366;
+}
 
 .float-call {
     background: #006DAB;
     color: #fff !important;
     box-shadow: 0 4px 15px rgba(0, 109, 171, 0.4);
 }
+
 .float-call i {
     color: #fff !important;
 }
+
 .float-call:hover {
     background: #005688;
     box-shadow: 0 8px 25px rgba(0, 86, 136, 0.6);
 }
-.float-call:hover::before { border-color: #005688; }
+
+.float-call:hover::before {
+    border-color: #005688;
+}
 
 .premium-back-to-top {
     position: fixed;
@@ -1984,7 +2015,7 @@ section {
 .blog-card-img-wrap {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
 }
 
@@ -2085,6 +2116,7 @@ section {
     align-items: center;
     gap: 8px;
 }
+
 .footer-contact-link:hover {
     color: var(--blue) !important;
     transform: translateX(3px);

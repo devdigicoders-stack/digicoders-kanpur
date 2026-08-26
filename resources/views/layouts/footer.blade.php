@@ -68,7 +68,7 @@
                     <div class="d-flex flex-column gap-3 mt-3">
                         <a href="https://student.thedigicoders.com/" target="_blank" rel="noopener noreferrer"
                             class="footer-link-item"><i class="bi bi-link-45deg"></i> Student Portal</a>
-                        <a href="{{ url('/blog') }}" class="footer-link-item"><i class="bi bi-link-45deg"></i> Blog
+                        <a href="{{ url('/blogs') }}" class="footer-link-item"><i class="bi bi-link-45deg"></i> Blog
                             Articles</a>
                         <a href="https://thedigicoders.com/placement" target="_blank" rel="noopener noreferrer"
                             class="footer-link-item"><i class="bi bi-link-45deg"></i> Placements</a>
@@ -162,6 +162,56 @@
                         <div class="trust-badge-container w-100">
                             <img src="{{ asset('images/msme.jpg') }}" alt="Ministry of MSME Government of India"
                                 class="trust-badge">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Corporate Legal Details Section -->
+        <div class="row mt-4 pt-4 border-top border-secondary-subtle text-start"
+            style="border-top-color: rgba(255, 255, 255, 0.08) !important;">
+            <div class="col-12">
+                <div class="p-3 p-md-4 rounded-3" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06);">
+                    <div class="row g-3 align-items-start">
+                        <div class="col-lg-3 col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-shield-check text-blue fs-5 mt-1"></i>
+                                <div>
+                                    <span class="text-white-50 d-block text-uppercase font-bold" style="font-size: 10px; letter-spacing: 0.5px;">Legal Entity</span>
+                                    <strong class="text-white d-block" style="font-size: 0.88rem;">DigiCoders Technologies Private Limited</strong>
+                                    <span class="text-secondary d-block mt-1" style="font-size: 0.8rem;">Type: Private Limited</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-file-earmark-text text-blue fs-5 mt-1"></i>
+                                <div>
+                                    <span class="text-white-50 d-block text-uppercase font-bold" style="font-size: 10px; letter-spacing: 0.5px;">Registration Details</span>
+                                    <span class="text-white d-block" style="font-size: 0.82rem; font-family: monospace;"><strong>CIN:</strong> U72900UP2019PTC113696</span>
+                                    <span class="text-secondary d-block mt-1" style="font-size: 0.8rem;">Incorporation: 14-Feb-2019</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-receipt text-blue fs-5 mt-1"></i>
+                                <div>
+                                    <span class="text-white-50 d-block text-uppercase font-bold" style="font-size: 10px; letter-spacing: 0.5px;">Tax Registration</span>
+                                    <span class="text-white d-block" style="font-size: 0.82rem; font-family: monospace;"><strong>GSTIN:</strong> 09AAHCD1032D1Z6</span>
+                                    <span class="text-secondary d-block mt-1" style="font-size: 0.8rem;">Government Registered</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6">
+                            <div class="d-flex align-items-start gap-2">
+                                <i class="bi bi-geo-alt-fill text-blue fs-5 mt-1"></i>
+                                <div>
+                                    <span class="text-white-50 d-block text-uppercase font-bold" style="font-size: 10px; letter-spacing: 0.5px;">Registered Office</span>
+                                    <span class="text-white d-block" style="font-size: 0.82rem;">B-36, Sector-'O', Aliganj, Lucknow, 226024</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

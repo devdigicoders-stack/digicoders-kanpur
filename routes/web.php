@@ -8,11 +8,15 @@ Route::get('/', function () {
     return view('index');
 });
 
-Route::get('/blog', function () {
+Route::get('/blogs', function () {
     return view('blog');
 })->name('blog');
 
-Route::get('/blog/{slug}', function ($slug) {
+Route::get('/blog', function () {
+    return redirect('/blogs', 301);
+});
+
+Route::get('/blogs/{slug}', function ($slug) {
     $blogs = Cache::remember('blogs_list', 3600, function () {
         $urls = [
             'http://localhost/thedigicoders-com/api/blogs?location=kanpur',
@@ -50,31 +54,21 @@ Route::get('/blog/{slug}', function ($slug) {
             return str_contains($locationVal, 'kanpur');
         });
 
-        // Search in Kanpur blogs first
+        // Search exclusively in Kanpur blogs
         foreach ($kanpurBlogs as $item) {
             if (isset($item['url']) && $item['url'] === $slug) {
                 $blog = $item;
                 break;
             }
         }
-
-        // Fallback to any active blog
-        if (!$blog) {
-            foreach ($activeBlogs as $item) {
-                if (isset($item['url']) && $item['url'] === $slug) {
-                    $blog = $item;
-                    break;
-                }
-            }
-        }
     }
 
-    if (!$blog) {
+    if (! $blog) {
         abort(404);
     }
 
     // Determine category based on content & title keywords
-    $searchString = strtolower(($blog['title'] ?? '') . ' ' . ($blog['content'] ?? ''));
+    $searchString = strtolower(($blog['title'] ?? '').' '.($blog['content'] ?? ''));
     $category = 'trends';
     if (str_contains($searchString, 'mern') || str_contains($searchString, 'react') || str_contains($searchString, 'node') || str_contains($searchString, 'express') || str_contains($searchString, 'mongodb')) {
         $category = 'mern';
@@ -102,25 +96,44 @@ Route::get('/blog/{slug}', function ($slug) {
         default => 'Tech Trends',
     };
 
-    // Pre-format dates and SEO meta fields
+    // Pre-format dates, author details, location, and SEO meta fields from API columns
     $cleanTitle = strip_tags($blog['title'] ?? '');
-    $seoTitle = !empty($blog['seo_title']) ? strip_tags($blog['seo_title']) : ($cleanTitle . ' | DigiCoders Technologies Kanpur');
+    $authorName = ! empty($blog['author_name']) ? trim($blog['author_name']) : 'DigiCoders Team';
+    $authorDesignation = ! empty($blog['author_designation']) ? trim($blog['author_designation']) : 'Tech Expert';
+    $location = ! empty($blog['location']) ? ucfirst(trim($blog['location'])) : '';
+    $formattedTime = ! empty($blog['time']) ? date('h:i A', strtotime($blog['time'])) : '';
+
+    $seoTitle = ! empty($blog['meta_title']) ? strip_tags($blog['meta_title']) : (! empty($blog['seo_title']) ? strip_tags($blog['seo_title']) : ($cleanTitle.' | DigiCoders Technologies Kanpur'));
 
     $cleanContent = strip_tags($blog['content'] ?? '');
-    $seoDescription = !empty($blog['seo_description']) ? strip_tags($blog['seo_description']) : mb_substr($cleanContent, 0, 160);
-    $seoKeywords = !empty($blog['seo_keyword']) ? strip_tags($blog['seo_keyword']) : 'web development trends, coding guides, programming tutorials, DigiCoders, summer training, industrial training, apprenticeship training, internship training, diploma cs it, btech cs it, bca, mca, electronics, mechanical, civil, autocad';
+    $seoDescription = ! empty($blog['meta_description']) ? strip_tags($blog['meta_description']) : (! empty($blog['seo_description']) ? strip_tags($blog['seo_description']) : mb_substr($cleanContent, 0, 160));
+    $seoKeywords = ! empty($blog['keywords']) ? strip_tags($blog['keywords']) : (! empty($blog['seo_keyword']) ? strip_tags($blog['seo_keyword']) : 'web development trends, coding guides, programming tutorials, DigiCoders, summer training, industrial training, apprenticeship training, internship training, diploma cs it, btech cs it, bca, mca');
     $blogImage = $blog['img'] ?? 'https://thedigicoders.com/public/uploads/blog/default.png';
+    $imgAlt = ! empty($blog['img_alt']) ? strip_tags($blog['img_alt']) : $cleanTitle;
+    $canonicalUrl = ! empty($blog['canonical_url']) ? trim($blog['canonical_url']) : url()->current();
+
     $formattedDate = isset($blog['date']) ? date('F d, Y', strtotime($blog['date'])) : '';
 
-    $datePublished = !empty($blog['created_at']) ? date('Y-m-d', strtotime($blog['created_at'])) : (isset($blog['date']) ? date('Y-m-d', strtotime($blog['date'])) : date('Y-m-d'));
-    $dateModified = !empty($blog['updated_at']) ? date('Y-m-d', strtotime($blog['updated_at'])) : $datePublished;
+    $datePublished = ! empty($blog['created_at']) ? date('Y-m-d', strtotime($blog['created_at'])) : (isset($blog['date']) ? date('Y-m-d', strtotime($blog['date'])) : date('Y-m-d'));
+    $dateModified = ! empty($blog['updated_at']) ? date('Y-m-d', strtotime($blog['updated_at'])) : $datePublished;
 
     $tagArray = array_map('trim', explode(',', $seoKeywords));
     $tagArray = array_slice($tagArray, 0, 8);
 
-    // Extract FAQs from content
+    // Parse FAQs from API column or fallback to content regex
     $faqs = [];
-    if (!empty($blog['content'])) {
+    if (! empty($blog['faqs'])) {
+        if (is_string($blog['faqs'])) {
+            $decodedFaqs = json_decode($blog['faqs'], true);
+            if (is_array($decodedFaqs)) {
+                $faqs = $decodedFaqs;
+            }
+        } elseif (is_array($blog['faqs'])) {
+            $faqs = $blog['faqs'];
+        }
+    }
+
+    if (empty($faqs) && ! empty($blog['content'])) {
         preg_match_all('/<(h[2-4]|strong|p)[^>]*>([^<]+\?)\s*<\/\1>\s*<p[^>]*>(.*?)<\/p>/is', $blog['content'], $matches, PREG_SET_ORDER);
         foreach ($matches as $match) {
             $faqs[] = [
@@ -130,9 +143,8 @@ Route::get('/blog/{slug}', function ($slug) {
         }
     }
 
-    // Get recent blogs (exclude current)
-    $recentPool = count($kanpurBlogs) > 1 ? $kanpurBlogs : $activeBlogs;
-    $recentBlogs = array_filter($recentPool, function ($item) use ($blog) {
+    // Get recent blogs (exclusively Kanpur blogs, exclude current)
+    $recentBlogs = array_filter($kanpurBlogs, function ($item) use ($blog) {
         return $item['id'] !== $blog['id'];
     });
     $recentBlogs = array_slice($recentBlogs, 0, 5);
@@ -144,6 +156,12 @@ Route::get('/blog/{slug}', function ($slug) {
         'category' => $category,
         'badgeClass' => $badgeClass,
         'categoryLabel' => $categoryLabel,
+        'authorName' => $authorName,
+        'authorDesignation' => $authorDesignation,
+        'location' => $location,
+        'formattedTime' => $formattedTime,
+        'imgAlt' => $imgAlt,
+        'canonicalUrl' => $canonicalUrl,
         'seoTitle' => $seoTitle,
         'seoDescription' => $seoDescription,
         'seoKeywords' => $seoKeywords,
@@ -155,3 +173,7 @@ Route::get('/blog/{slug}', function ($slug) {
         'faqs' => $faqs,
     ]);
 })->name('blog.details');
+
+Route::get('/blog/{slug}', function ($slug) {
+    return redirect('/blogs/'.$slug, 301);
+});

@@ -22,16 +22,16 @@
     <meta name="geo.position" content="26.4499;80.3319">
     <meta name="ICBM" content="26.4499,80.3319">
 
-    <!-- Open Graph / Facebook -->
+    <link rel="canonical" href="{{ $canonicalUrl }}">
     <meta property="og:type" content="article">
     <meta property="og:title" content="{{ $seoTitle }}">
     <meta property="og:description" content="{{ $seoDescription }}">
     <meta property="og:image" content="{{ $blogImage }}">
-    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
     <meta property="og:site_name" content="DigiCoders Technologies Kanpur">
     <meta property="article:published_time" content="{{ $datePublished }}">
     <meta property="article:modified_time" content="{{ $dateModified }}">
-    <meta property="article:author" content="DigiCoders Technologies Pvt. Ltd.">
+    <meta property="article:author" content="{{ $authorName }}">
     <meta property="article:section" content="{{ $categoryLabel }}">
     @foreach($tagArray as $tag)
         <meta property="article:tag" content="{{ $tag }}">
@@ -118,23 +118,23 @@
     <!-- FAQ Schema -->
     @if(count($faqs) > 0)
         <script type="application/ld+json">
-        {
-          "@@context": "https://schema.org",
-          "@@type": "FAQPage",
-          "mainEntity": [
-            @foreach($faqs as $index => $faq)
                 {
-                  "@@type": "Question",
-                  "name": "{{ $faq['question'] }}",
-                  "acceptedAnswer": {
-                    "@@type": "Answer",
-                    "text": "{{ $faq['answer'] }}"
-                  }
-                }{{ $index < count($faqs) - 1 ? ',' : '' }}
-            @endforeach
-          ]
-        }
-        </script>
+                  "@@context": "https://schema.org",
+                  "@@type": "FAQPage",
+                  "mainEntity": [
+                    @foreach($faqs as $index => $faq)
+                        {
+                          "@@type": "Question",
+                          "name": "{{ $faq['question'] }}",
+                          "acceptedAnswer": {
+                            "@@type": "Answer",
+                            "text": "{{ $faq['answer'] }}"
+                          }
+                        }{{ $index < count($faqs) - 1 ? ',' : '' }}
+                    @endforeach
+                  ]
+                }
+                </script>
     @endif
 
     <link rel="canonical" href="{{ url()->current() }}">
@@ -166,7 +166,35 @@
         }
 
         .blog-details-wrapper {
-            padding: 40px 0 60px 0;
+            padding: 25px 0 60px 0;
+        }
+
+        /* Custom Breadcrumb Styling */
+        .custom-breadcrumb {
+            font-size: 0.88rem;
+            align-items: center;
+        }
+
+        .custom-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+            content: "›";
+            color: var(--blue, #006DAB);
+            font-weight: 700;
+            font-size: 1.1rem;
+            line-height: 1;
+            padding: 0 6px;
+        }
+
+        .custom-breadcrumb a {
+            color: #4b5563;
+            transition: color 0.2s ease;
+        }
+
+        .custom-breadcrumb a:hover {
+            color: var(--blue, #006DAB);
+        }
+
+        .custom-breadcrumb .breadcrumb-item.active {
+            color: #1f2937;
         }
 
         .blog-article-wrap {
@@ -236,7 +264,7 @@
             overflow: hidden;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
             margin-bottom: 35px;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 16 / 9;
         }
 
         .blog-featured-img-wrap img {
@@ -340,10 +368,33 @@
         .toc-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
             border-left: 2px solid rgba(0, 109, 171, 0.1);
             padding-left: 14px;
             margin-left: 4px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 6px;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar for TOC */
+        .toc-list::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .toc-list::-webkit-scrollbar-track {
+            background: rgba(0, 109, 171, 0.05);
+            border-radius: 4px;
+        }
+
+        .toc-list::-webkit-scrollbar-thumb {
+            background: rgba(0, 109, 171, 0.25);
+            border-radius: 4px;
+        }
+
+        .toc-list::-webkit-scrollbar-thumb:hover {
+            background: var(--blue, #006DAB);
         }
 
         .toc-item {
@@ -352,25 +403,55 @@
             text-decoration: none;
             transition: all 0.2s ease;
             line-height: 1.4;
-            display: block;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
             cursor: pointer;
             position: relative;
         }
 
-        .toc-item:hover, .toc-item.active {
+        .toc-item::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--blue, #006DAB);
+            flex-shrink: 0;
+            margin-top: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .toc-item:hover,
+        .toc-item.active {
             color: var(--blue, #006DAB);
             font-weight: 600;
             transform: translateX(2px);
         }
 
+        .toc-item:hover::before,
+        .toc-item.active::before {
+            background-color: var(--orange, #E76028);
+            transform: scale(1.4);
+            box-shadow: 0 0 6px rgba(231, 96, 40, 0.4);
+        }
+
         .toc-item.toc-h3 {
-            padding-left: 14px;
+            margin-left: 12px;
             font-size: 0.85rem;
             opacity: 0.85;
         }
 
-        .toc-item.toc-h3:hover, .toc-item.toc-h3.active {
-            padding-left: 16px;
+        .toc-item.toc-h3::before {
+            width: 5px;
+            height: 5px;
+            background-color: transparent;
+            border: 1.5px solid var(--blue, #006DAB);
+        }
+
+        .toc-item.toc-h3:hover,
+        .toc-item.toc-h3.active {
+            margin-left: 14px;
+            opacity: 1;
         }
 
         .widget-title {
@@ -418,8 +499,8 @@
         }
 
         .recent-post-thumb {
-            width: 60px;
-            height: 60px;
+            width: 85px;
+            aspect-ratio: 16 / 9;
             border-radius: 8px;
             overflow: hidden;
             flex-shrink: 0;
@@ -464,8 +545,6 @@
             gap: 4px;
         }
 
-        /* Call To Action Sidebar Card */
-        /* Call To Action Sidebar Card */
         .sidebar-cta-card {
             background: linear-gradient(135deg, #0a1424 0%, #050a12 100%);
             border: 1px solid rgba(0, 109, 171, 0.2);
@@ -656,6 +735,26 @@
     <!-- MAIN BODY -->
     <section class="blog-details-wrapper">
         <div class="container">
+            <!-- Breadcrumb Navigation -->
+            <nav aria-label="breadcrumb" class="mb-4" data-aos="fade-down">
+                <ol class="breadcrumb custom-breadcrumb mb-0 py-2 px-3 rounded-4 shadow-sm"
+                    style="background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(10px); border: 1px solid rgba(0, 109, 171, 0.1);">
+                    <li class="breadcrumb-item">
+                        <a href="{{ url('/') }}" class="text-decoration-none d-inline-flex align-items-center gap-1">
+                            <i class="bi bi-house-door-fill text-blue"></i> Home
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item">
+                        <a href="{{ url('/blog') }}" class="text-decoration-none fw-medium">
+                            Blog
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item active text-truncate fw-semibold" aria-current="page" style="max-width: 500px;">
+                        {!! strip_tags($blog['title'] ?? '') !!}
+                    </li>
+                </ol>
+            </nav>
+
             <div class="row g-4">
 
                 <!-- Blog Detail Left Area -->
@@ -664,16 +763,37 @@
                     <!-- Main Dynamic Article -->
                     <article id="blogMainArticle" class="blog-article-wrap">
                         <div class="blog-article-header">
-                            <div class="blog-article-meta">
-                                <span class="blog-detail-tag {{ $badgeClass }}">{{ $categoryLabel }}</span>
-                                <span><i class="bi bi-calendar3 text-blue"></i> {{ $formattedDate }}</span>
-                                <span><i class="bi bi-person-fill text-blue"></i> By DigiCoders</span>
+                            <div class="blog-article-meta d-flex align-items-center justify-content-between flex-wrap flex-md-nowrap gap-2 mb-3">
+                                <div class="d-flex align-items-center gap-2 flex-wrap flex-sm-nowrap">
+                                    <span class="blog-detail-tag {{ $badgeClass }} me-1">{{ $categoryLabel }}</span>
+                                    <span class="text-nowrap"><i class="bi bi-person-circle text-blue"></i> By {{ $authorName }}</span>
+                                    <span class="text-nowrap"><i class="bi bi-calendar3 text-blue"></i> {{ $formattedDate }}</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-1 ms-auto text-nowrap">
+                                    <span class="small text-secondary fw-semibold me-1" style="font-size: 0.8rem;">Share:</span>
+                                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url()->current()) }}"
+                                        target="_blank" title="Share on Facebook" class="btn btn-sm btn-outline-primary rounded-circle"
+                                        style="width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem;"><i
+                                            class="bi bi-facebook"></i></a>
+                                    <a href="https://twitter.com/intent/tweet?url={{ urlencode(url()->current()) }}&text={{ urlencode(strip_tags($blog['title'] ?? '')) }}"
+                                        target="_blank" title="Share on X" class="btn btn-sm btn-outline-dark rounded-circle"
+                                        style="width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem;"><i
+                                            class="bi bi-twitter-x"></i></a>
+                                    <a href="https://api.whatsapp.com/send?text={{ urlencode(strip_tags($blog['title'] ?? '') . ' - ' . url()->current()) }}"
+                                        target="_blank" title="Share on WhatsApp" class="btn btn-sm btn-outline-success rounded-circle"
+                                        style="width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem;"><i
+                                            class="bi bi-whatsapp"></i></a>
+                                    <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ urlencode(url()->current()) }}&title={{ urlencode(strip_tags($blog['title'] ?? '')) }}"
+                                        target="_blank" title="Share on LinkedIn" class="btn btn-sm btn-outline-primary rounded-circle"
+                                        style="width: 28px; height: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 0.78rem;"><i
+                                            class="bi bi-linkedin"></i></a>
+                                </div>
                             </div>
                             <h1 class="blog-article-title">{!! strip_tags($blog['title'] ?? '') !!}</h1>
                         </div>
 
                         <div class="blog-featured-img-wrap">
-                            <img src="{{ $blog['img'] ?? '' }}" alt="{!! strip_tags($blog['title'] ?? '') !!}"
+                            <img src="{{ $blog['img'] ?? '' }}" alt="{{ $imgAlt }}"
                                 onerror="this.src='https://thedigicoders.com/public/uploads/blog/default.png';">
                         </div>
 
@@ -765,7 +885,7 @@
                                     @foreach($recentBlogs as $item)
                                         @php
                                             $itemTitle = strip_tags($item['title'] ?? '');
-                                            $itemUrl = url('/blog') . '/' . ($item['url'] ?? '');
+                                            $itemUrl = url('/blogs') . '/' . ($item['url'] ?? '');
                                             $itemDate = isset($item['date']) ? date('M d, Y', strtotime($item['date'])) : '';
                                         @endphp
                                         <div class="recent-post-item">
@@ -901,13 +1021,13 @@
             const blogContent = document.querySelector('.blog-article-content');
             const tocWidget = document.getElementById('tocWidget');
             const tocList = document.getElementById('tocList');
-            
+
             if (blogContent && tocWidget && tocList) {
                 const headings = blogContent.querySelectorAll('h2, h3');
-                
+
                 if (headings.length > 0) {
                     tocWidget.classList.remove('d-none');
-                    
+
                     headings.forEach((heading, index) => {
                         // Generate unique clean id if not present
                         if (!heading.id) {
@@ -919,13 +1039,13 @@
                                 .replace(/-+/g, '-');
                             heading.id = `heading-${cleanText || index}`;
                         }
-                        
+
                         // Create item link
                         const link = document.createElement('a');
                         link.href = `#${heading.id}`;
                         link.className = `toc-item ${heading.tagName.toLowerCase() === 'h3' ? 'toc-h3' : 'toc-h2'}`;
                         link.textContent = heading.textContent;
-                        
+
                         // Handle smooth scroll offset click
                         link.addEventListener('click', (e) => {
                             e.preventDefault();
@@ -934,24 +1054,24 @@
                                 const navbar = document.querySelector('.sticky-navbar');
                                 const navHeight = navbar ? navbar.offsetHeight : 80;
                                 const targetPosition = target.getBoundingClientRect().top + window.scrollY - navHeight - 15;
-                                
+
                                 window.scrollTo({
                                     top: targetPosition,
                                     behavior: 'smooth'
                                 });
-                                
+
                                 history.pushState(null, null, `#${heading.id}`);
                             }
                         });
-                        
+
                         tocList.appendChild(link);
                     });
-                    
+
                     // Highlight active TOC item based on scroll offsets
                     const tocItems = tocList.querySelectorAll('.toc-item');
                     const navbar = document.querySelector('.sticky-navbar');
                     const navHeight = navbar ? navbar.offsetHeight : 80;
-                    
+
                     window.addEventListener('scroll', () => {
                         let activeId = '';
                         headings.forEach(heading => {
@@ -960,11 +1080,24 @@
                                 activeId = heading.id;
                             }
                         });
-                        
+
                         tocItems.forEach(item => {
-                            item.classList.remove('active');
-                            if (item.getAttribute('href') === `#${activeId}`) {
-                                item.classList.add('active');
+                            const isCurrent = item.getAttribute('href') === `#${activeId}`;
+                            if (isCurrent) {
+                                if (!item.classList.contains('active')) {
+                                    item.classList.add('active');
+                                    // Scroll only the TOC sidebar box internally, without moving/jumping the main browser page window
+                                    const containerRect = tocList.getBoundingClientRect();
+                                    const itemRect = item.getBoundingClientRect();
+                                    const relativeTop = itemRect.top - containerRect.top + tocList.scrollTop;
+                                    const targetScrollTop = relativeTop - (tocList.clientHeight / 2) + (item.clientHeight / 2);
+                                    tocList.scrollTo({
+                                        top: Math.max(0, targetScrollTop),
+                                        behavior: 'smooth'
+                                    });
+                                }
+                            } else {
+                                item.classList.remove('active');
                             }
                         });
                     });

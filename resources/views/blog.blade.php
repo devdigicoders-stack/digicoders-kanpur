@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
@@ -8,8 +9,10 @@
     <!-- SEO Meta Tags -->
     <title>Technical Training Blogs, Coding Tutorials & Project Guides | DigiCoders Kanpur</title>
     <meta name="title" content="Technical Training Blogs, Coding Tutorials & Project Guides | DigiCoders Kanpur">
-    <meta name="description" content="Explore expert technical training tutorials, coding guidelines, Summer/Winter industrial internship project logs, and programming tips written by trainers at DigiCoders Technologies Kanpur.">
-    <meta name="keywords" content="technical training blog, coding tutorials kanpur, programming guides, software training kanpur, summer training, industrial training internship, web development blogs, digicoders blog">
+    <meta name="description"
+        content="Explore expert technical training tutorials, coding guidelines, Summer/Winter industrial internship project logs, and programming tips written by trainers at DigiCoders Technologies Kanpur.">
+    <meta name="keywords"
+        content="technical training blog, coding tutorials kanpur, programming guides, software training kanpur, summer training, industrial training internship, web development blogs, digicoders blog">
     <meta name="robots" content="index, follow">
     <meta name="author" content="DigiCoders Technologies Pvt. Ltd.">
     <meta name="publisher" content="DigiCoders Technologies Pvt. Ltd.">
@@ -25,15 +28,18 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Technical Training Blogs, Coding Tutorials & Project Guides | DigiCoders Kanpur">
-    <meta property="og:description" content="Explore expert technical training tutorials, coding guidelines, Summer/Winter industrial internship project logs, and programming tips written by trainers at DigiCoders Technologies Kanpur.">
+    <meta property="og:description"
+        content="Explore expert technical training tutorials, coding guidelines, Summer/Winter industrial internship project logs, and programming tips written by trainers at DigiCoders Technologies Kanpur.">
     <meta property="og:url" content="{{ url()->current() }}">
     <meta property="og:site_name" content="DigiCoders Technologies">
     <meta property="og:image" content="{{ asset('favicon.png') }}">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Technical Training Blogs, Coding Tutorials & Project Guides | DigiCoders Kanpur">
-    <meta name="twitter:description" content="Explore expert technical training tutorials, coding guidelines, Summer/Winter industrial internship project logs, and programming tips written by trainers at DigiCoders Technologies Kanpur.">
+    <meta name="twitter:title"
+        content="Technical Training Blogs, Coding Tutorials & Project Guides | DigiCoders Kanpur">
+    <meta name="twitter:description"
+        content="Explore expert technical training tutorials, coding guidelines, Summer/Winter industrial internship project logs, and programming tips written by trainers at DigiCoders Technologies Kanpur.">
     <meta name="twitter:image" content="{{ asset('favicon.png') }}">
 
     <link rel="canonical" href="{{ url()->current() }}">
@@ -42,12 +48,14 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
+
     <!-- AOS Library CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
 
@@ -61,7 +69,7 @@
             --orange: #E76028;
             --green: #00964C;
         }
-        
+
         .blog-hero-section {
             padding: 20px 0 10px 0;
             background: linear-gradient(180deg, rgba(0, 109, 171, 0.04) 0%, rgba(255, 255, 255, 0) 100%);
@@ -95,7 +103,7 @@
         .blog-img-box {
             position: relative;
             overflow: hidden;
-            aspect-ratio: 4 / 3;
+            aspect-ratio: 16 / 9;
         }
 
         .blog-img-box img {
@@ -121,9 +129,20 @@
             display: inline-block;
         }
 
-        .tag-default { border-color: var(--blue); color: var(--blue); }
-        .tag-orange { border-color: var(--orange); color: var(--orange); }
-        .tag-green { border-color: var(--green); color: var(--green); }
+        .tag-default {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .tag-orange {
+            border-color: var(--orange);
+            color: var(--orange);
+        }
+
+        .tag-green {
+            border-color: var(--green);
+            color: var(--green);
+        }
 
         .blog-content-box {
             padding: 24px;
@@ -176,7 +195,7 @@
         .blog-item-footer {
             margin-top: auto;
             padding-top: 15px;
-            border-top: 1px solid rgba(0,0,0,0.05);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -304,8 +323,8 @@
 
         /* Skeleton Animation */
         .blog-skeleton-card {
-            background: rgba(255,255,255,0.7);
-            border: 1px solid rgba(0,0,0,0.05);
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.05);
             border-radius: 16px;
             height: 380px;
             position: relative;
@@ -316,17 +335,23 @@
             content: "";
             display: block;
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
             transform: translateX(-100%);
             animation: skeletonLoading 1.5s infinite;
         }
 
         @keyframes skeletonLoading {
-            100% { transform: translateX(100%); }
+            100% {
+                transform: translateX(100%);
+            }
         }
     </style>
 </head>
+
 <body>
 
     <!-- Premium Preloader -->
@@ -349,10 +374,12 @@
     <!-- HERO SECTION -->
     <section class="blog-hero-section">
         <div class="container text-center" data-aos="fade-up">
-            <span class="badge bg-green-subtle text-green px-3 py-2 rounded-pill mb-2 font-semibold">Knowledge Hub</span>
+            <span class="badge bg-green-subtle text-green px-3 py-2 rounded-pill mb-2 font-semibold">Knowledge
+                Hub</span>
             <h1 class="display-4 font-bold text-dark mb-3">Our Latest Tech Blogs</h1>
             <p class="text-secondary col-lg-7 mx-auto leading-relaxed">
-                Stay updated with modern technologies, framework guidelines, coding tutorials, and professional developer tips compiled by our senior training experts.
+                Stay updated with modern technologies, framework guidelines, coding tutorials, and professional
+                developer tips compiled by our senior training experts.
             </p>
         </div>
     </section>
@@ -360,14 +387,15 @@
     <!-- BLOG WRAPPER -->
     <section class="pb-5">
         <div class="container">
-            
+
             <!-- Filter Toolbar -->
             <div class="filter-toolbar-wrap" data-aos="fade-up">
                 <div class="row g-3 align-items-center">
                     <div class="col-lg-4">
                         <div class="position-relative">
                             <span class="search-icon-wrap"><i class="bi bi-search"></i></span>
-                            <input type="text" id="blogSearchInput" class="form-control blog-search-control" placeholder="Search blog articles...">
+                            <input type="text" id="blogSearchInput" class="form-control blog-search-control"
+                                placeholder="Search blog articles...">
                         </div>
                     </div>
                     <div class="col-lg-8">
@@ -385,9 +413,15 @@
 
             <!-- Loading Skeletons -->
             <div id="blogGridSkeletons" class="row g-4 mb-5">
-                <div class="col-md-6 col-lg-4"><div class="blog-skeleton-card"></div></div>
-                <div class="col-md-6 col-lg-4"><div class="blog-skeleton-card"></div></div>
-                <div class="col-md-6 col-lg-4"><div class="blog-skeleton-card"></div></div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="blog-skeleton-card"></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="blog-skeleton-card"></div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="blog-skeleton-card"></div>
+                </div>
             </div>
 
             <!-- No Blogs Alert -->
@@ -403,7 +437,7 @@
 
             <!-- Pagination -->
             <div id="blogPagination" class="blog-pagination-container d-none">
-                
+
             </div>
 
         </div>
@@ -448,7 +482,7 @@
 
             // Fallback: If AOS library is not loaded, force show all elements immediately so they aren't hidden
             if (typeof AOS === 'undefined') {
-                document.querySelectorAll('[data-aos]').forEach(function(el) {
+                document.querySelectorAll('[data-aos]').forEach(function (el) {
                     el.style.opacity = '1';
                     el.style.transform = 'none';
                     el.style.transition = 'none';
@@ -459,7 +493,7 @@
             const backToTopBtn = document.getElementById('backToTopBtn');
             const scrollPercentText = document.getElementById('scrollPercentText');
             const progressCirclePath = document.querySelector('.premium-back-to-top path');
-            
+
             if (backToTopBtn && progressCirclePath) {
                 const pathLength = progressCirclePath.getTotalLength();
                 progressCirclePath.style.strokeDasharray = pathLength + ' ' + pathLength;
@@ -469,7 +503,7 @@
                     const scrollDistance = window.scrollY;
                     const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
                     const scrollPercent = Math.round((scrollDistance / documentHeight) * 100);
-                    
+
                     if (scrollDistance > 300) {
                         backToTopBtn.classList.add('show');
                     } else {
@@ -592,7 +626,7 @@
                     const cleanTitle = blog.title.replace(/<\/?[^>]+(>|$)/g, "").toLowerCase();
                     const cleanContent = blog.content.replace(/<\/?[^>]+(>|$)/g, "").toLowerCase();
                     const matchesSearch = cleanTitle.includes(searchQuery) || cleanContent.includes(searchQuery);
-                    
+
                     const matchesCategory = activeCategory === 'all' || blog.computedCategory === activeCategory;
 
                     return matchesSearch && matchesCategory;
@@ -634,13 +668,13 @@
                 pageItems.forEach((item, index) => {
                     const cleanTitle = item.title.replace(/<\/?[^>]+(>|$)/g, "");
                     const cleanDesc = item.meta_description || item.content.replace(/<\/?[^>]+(>|$)/g, "").substring(0, 130) + '...';
-                    
+
                     const cardCol = document.createElement('div');
                     cardCol.className = 'col-md-6 col-lg-4';
                     cardCol.setAttribute('data-aos', 'fade-up');
                     cardCol.setAttribute('data-aos-delay', (index % 3) * 100);
 
-                    const detailUrl = `{{ url('/blog') }}/${item.url}`;
+                    const detailUrl = `{{ url('/blogs') }}/${item.url}`;
 
                     cardCol.innerHTML = `
                         <div class="blog-premium-card-item">
@@ -729,7 +763,13 @@
             const scrollToGridTop = () => {
                 const toolbar = document.querySelector('.filter-toolbar-wrap');
                 if (toolbar) {
-                    toolbar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    const navbar = document.querySelector('.sticky-navbar');
+                    const navHeight = navbar ? navbar.offsetHeight : 90;
+                    const targetPosition = toolbar.getBoundingClientRect().top + window.scrollY - navHeight - 15;
+                    window.scrollTo({
+                        top: Math.max(0, targetPosition),
+                        behavior: 'smooth'
+                    });
                 }
             };
 
@@ -757,4 +797,5 @@
         });
     </script>
 </body>
+
 </html>
