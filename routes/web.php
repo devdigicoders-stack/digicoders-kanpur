@@ -16,8 +16,9 @@ Route::get('/blog', function () {
     return redirect('/blogs', 301);
 });
 
-Route::get('/blogs/{slug}', function ($slug) {
-    $blogs = Cache::remember('blogs_list', 3600, function () {
+function fetchKanpurBlogsFromApi()
+{
+    $fetcher = function () {
         $urls = [
             'http://localhost/thedigicoders-com/api/blogs?location=kanpur',
             'https://thedigicoders.com/api/blogs',
@@ -29,13 +30,23 @@ Route::get('/blogs/{slug}', function ($slug) {
                 if ($response->successful()) {
                     return $response->json();
                 }
-            } catch (Exception $e) {
+            } catch (Throwable $e) {
                 // Ignore and try next
             }
         }
 
         return [];
-    });
+    };
+
+    try {
+        return Cache::remember('blogs_list', 3600, $fetcher);
+    } catch (Throwable $e) {
+        return $fetcher();
+    }
+}
+
+Route::get('/blogs/{slug}', function ($slug) {
+    $blogs = fetchKanpurBlogsFromApi();
 
     $blog = null;
     $activeBlogs = [];
@@ -179,25 +190,7 @@ Route::get('/blog/{slug}', function ($slug) {
 });
 
 Route::get('/sitemap.xml', function () {
-    $blogs = Cache::remember('blogs_list', 3600, function () {
-        $urls = [
-            'http://localhost/thedigicoders-com/api/blogs?location=kanpur',
-            'https://thedigicoders.com/api/blogs',
-            'http://thedigicoders.com/api/blogs',
-        ];
-        foreach ($urls as $url) {
-            try {
-                $response = Http::withoutVerifying()->timeout(3)->get($url);
-                if ($response->successful()) {
-                    return $response->json();
-                }
-            } catch (Exception $e) {
-                // Ignore and try next
-            }
-        }
-
-        return [];
-    });
+    $blogs = fetchKanpurBlogsFromApi();
 
     $kanpurBlogs = [];
     if (is_array($blogs)) {
