@@ -177,3 +177,83 @@ Route::get('/blogs/{slug}', function ($slug) {
 Route::get('/blog/{slug}', function ($slug) {
     return redirect('/blogs/'.$slug, 301);
 });
+
+Route::get('/sitemap.xml', function () {
+    $blogs = Cache::remember('blogs_list', 3600, function () {
+        $urls = [
+            'http://localhost/thedigicoders-com/api/blogs?location=kanpur',
+            'https://thedigicoders.com/api/blogs',
+            'http://thedigicoders.com/api/blogs',
+        ];
+        foreach ($urls as $url) {
+            try {
+                $response = Http::withoutVerifying()->timeout(3)->get($url);
+                if ($response->successful()) {
+                    return $response->json();
+                }
+            } catch (Exception $e) {
+                // Ignore and try next
+            }
+        }
+
+        return [];
+    });
+
+    $kanpurBlogs = [];
+    if (is_array($blogs)) {
+        $kanpurBlogs = array_filter($blogs, function ($item) {
+            $statusMatch = isset($item['status']) && ($item['status'] === 'true' || $item['status'] === true);
+            $locationVal = strtolower($item['location'] ?? $item['city'] ?? $item['branch'] ?? '');
+
+            return $statusMatch && str_contains($locationVal, 'kanpur');
+        });
+    }
+
+    $host = request()->getHost();
+    if (in_array($host, ['localhost', '127.0.0.1']) || str_contains($host, '192.168.')) {
+        $baseUrl = 'https://digicoderskanpur.com';
+    } else {
+        $baseUrl = rtrim(request()->schemeAndHttpHost(), '/');
+    }
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>';
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+
+    // Homepage
+    $xml .= '<url>';
+    $xml .= '<loc>'.$baseUrl.'/</loc>';
+    $xml .= '<lastmod>'.date('Y-m-d').'</lastmod>';
+    $xml .= '<changefreq>daily</changefreq>';
+    $xml .= '<priority>1.0</priority>';
+    $xml .= '</url>';
+
+    // Blogs Main Page
+    $xml .= '<url>';
+    $xml .= '<loc>'.$baseUrl.'/blogs</loc>';
+    $xml .= '<lastmod>'.date('Y-m-d').'</lastmod>';
+    $xml .= '<changefreq>daily</changefreq>';
+    $xml .= '<priority>0.8</priority>';
+    $xml .= '</url>';
+
+    // Dynamic Blogs
+    foreach ($kanpurBlogs as $blog) {
+        if (! empty($blog['url'])) {
+            $lastmod = ! empty($blog['updated_at'])
+                ? date('Y-m-d', strtotime($blog['updated_at']))
+                : (! empty($blog['created_at'])
+                    ? date('Y-m-d', strtotime($blog['created_at']))
+                    : (isset($blog['date']) ? date('Y-m-d', strtotime($blog['date'])) : date('Y-m-d')));
+
+            $xml .= '<url>';
+            $xml .= '<loc>'.$baseUrl.'/blogs/'.htmlspecialchars($blog['url'], ENT_XML1, 'UTF-8').'</loc>';
+            $xml .= '<lastmod>'.$lastmod.'</lastmod>';
+            $xml .= '<changefreq>weekly</changefreq>';
+            $xml .= '<priority>0.7</priority>';
+            $xml .= '</url>';
+        }
+    }
+
+    $xml .= '</urlset>';
+
+    return response($xml, 200)->header('Content-Type', 'text/xml');
+})->name('sitemap');
