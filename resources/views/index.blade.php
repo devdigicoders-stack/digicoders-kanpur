@@ -106,7 +106,10 @@ digicoders summer training kanpur
     content="Education, IT Training, Internship, Software Development">
 
 <link rel="canonical" href="{{ url()->current() }}">
+<link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
+<link rel="shortcut icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+<link rel="apple-touch-icon" href="{{ asset('favicon.png') }}">
 
 <!-- Geo SEO -->
 <meta name="geo.region" content="IN-UP">
