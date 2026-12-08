@@ -265,9 +265,9 @@ digicoders summer training kanpur
                             <img src="{{ asset('student-hero.png') }}" alt="Student coding at DigiCoders Kanpur">
                         </div>
 
-                        <!-- 15+ Years Excellence Circle Badge -->
+                        <!-- 8+ Years Excellence Circle Badge -->
                         <div class="hero-badge-excellence">
-                            <h4 class="font-bold">10+</h4>
+                            <h4 class="font-bold">8+</h4>
                             <span class="text-secondary">Years of Excellence</span>
                             <div class="stars">
                                 <i class="bi bi-star-fill"></i>
@@ -307,7 +307,7 @@ digicoders summer training kanpur
                             <div class="text-start">
                                 <h3 class="stat-number mb-0 font-montserrat font-bold text-dark"
                                     style="font-size: 1.6rem; color: var(--text-dark) !important; background: none; -webkit-text-fill-color: initial;">
-                                    1,000+</h3>
+                                    1,300+</h3>
                                 <small class="text-secondary font-semibold" style="font-size: 0.8rem;">Live
                                     Projects</small>
                             </div>
@@ -422,6 +422,73 @@ digicoders summer training kanpur
         </div>
     </section>
 
+    <!-- PLACEMENTS SECTION -->
+    <section class="py-4 placements-section bg-light" id="placements-gallery">
+        <div class="container">
+            <div class="row align-items-end mb-3 mt-2" data-aos="fade-up">
+                <div class="col-md-8 text-center text-md-start">
+                    <span class="badge bg-orange-subtle text-orange px-3 py-2 rounded-pill mb-2 font-semibold">Success Stories</span>
+                    <h2 class="fw-bold h2 mt-2" style="font-family: 'Montserrat', sans-serif;">Our Job Placements</h2>
+                    <p class="text-secondary mb-0">Read the real success stories of students who completed their training at DigiCoders and landed premium IT roles.</p>
+                </div>
+                <div class="col-md-4 text-center text-md-end mt-3 mt-md-0">
+                    <a href="https://thedigicoders.com/placement" class="btn-glass-sm text-decoration-none" target="_blank" rel="noopener noreferrer">
+                        View All Placements <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div id="digicoders-placements" data-limit="12"></div>
+            <script src="https://thedigicoders.com/api/placements/embed"></script>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const container = document.getElementById('digicoders-placements');
+                    if (!container) return;
+
+                    const initPlacementSwiper = () => {
+                        const grid = container.querySelector('.dg-pl-embed-grid');
+                        if (!grid || grid.dataset.swiperInit === '1') return;
+                        const cards = Array.from(grid.children);
+                        if (!cards.length || typeof Swiper === 'undefined') return;
+
+                        grid.dataset.swiperInit = '1';
+                        grid.className = 'swiper placement-embed-swiper';
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'swiper-wrapper';
+
+                        cards.forEach(card => {
+                            const slide = document.createElement('div');
+                            slide.className = 'swiper-slide';
+                            slide.style.width = '300px';
+                            slide.appendChild(card);
+                            wrapper.appendChild(slide);
+                        });
+
+                        grid.innerHTML = '';
+                        grid.appendChild(wrapper);
+
+                        new Swiper('.placement-embed-swiper', {
+                            slidesPerView: 'auto',
+                            spaceBetween: 24,
+                            loop: cards.length > 3,
+                            speed: 5000,
+                            freeMode: true,
+                            autoplay: {
+                                delay: 0,
+                                disableOnInteraction: false,
+                            },
+                            allowTouchMove: true,
+                        });
+                    };
+
+                    const observer = new MutationObserver(() => initPlacementSwiper());
+                    observer.observe(container, { childList: true, subtree: true });
+                    initPlacementSwiper();
+                });
+            </script>
+        </div>
+    </section>
+
     <!-- TEAM SECTION -->
     <section id="team">
         <div class="container">
@@ -445,11 +512,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mr. Anurag Bajpai</h4>
                                 <p class="team-role">Branch Head (Kanpur)</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -464,11 +526,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mrs. Richa Sachan</h4>
                                 <p class="team-role">HR - Executive</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -483,11 +540,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mrs. Shivani</h4>
                                 <p class="team-role">HR - Executive</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -502,11 +554,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mrs. Kamini</h4>
                                 <p class="team-role">HR - Executive</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -521,11 +568,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mr. Mo Saleem</h4>
                                 <p class="team-role">Full Stack Developer & Trainer</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -540,11 +582,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mr. Aditya Sharma</h4>
                                 <p class="team-role">Full Stack Developer & Trainer</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -560,11 +597,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mr. Anurag Bajpai</h4>
                                 <p class="team-role">Branch Head (Kanpur)</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -579,11 +611,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mrs. Richa Sachan</h4>
                                 <p class="team-role">HR - Executive</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -598,11 +625,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mrs. Shivani</h4>
                                 <p class="team-role">HR - Executive</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -617,11 +639,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mrs. Kamini</h4>
                                 <p class="team-role">HR - Executive</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -636,11 +653,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mr. Mo Saleem</h4>
                                 <p class="team-role">Full Stack Developer & Trainer</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -655,11 +667,6 @@ digicoders summer training kanpur
                             <div class="team-info">
                                 <h4 class="team-name">Mr. Aditya Sharma</h4>
                                 <p class="team-role">Full Stack Developer & Trainer</p>
-                                <div class="team-social-links">
-                                    <a href="https://www.facebook.com/DigiCodersTech/" target="_blank" class="team-social-icon facebook-icon"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://www.instagram.com/digicoderstech" target="_blank" class="team-social-icon instagram-icon"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.linkedin.com/company/digicoders/" target="_blank" class="team-social-icon linkedin-icon"><i class="bi bi-linkedin"></i></a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -1602,6 +1609,472 @@ digicoders summer training kanpur
     </section>
 
     <!-- CAREER-ORIENTED PROFESSIONAL COURSES (6 MONTHS) -->
+    <section id="fullstack-programs" class="py-5 bg-white border-top border-bottom">
+        <div class="container">
+            <!-- Header -->
+            <div class="section-header mx-auto text-center mb-5">
+                <span class="badge bg-green-subtle text-green px-3 py-2 rounded-pill mb-2 font-semibold">Full Stack
+                    Development (6 Months)</span>
+                <h2 class="section-title center">6-Month Full Stack Web & App Development Program</h2>
+                <p class="text-secondary leading-relaxed mb-0">
+                    Become an industry-ready software engineer. Master front-end, back-end, databases, and mobile app
+                    ecosystems with live deployments and direct placement referrals.
+                </p>
+            </div>
+
+            <!-- Timeline / Progress UI -->
+            <div class="glass-card p-4 mb-5 shadow-sm" data-aos="fade-up">
+                <h3 class="h5 mb-4 text-center font-bold text-blue"><i class="bi bi-clock-history me-2"></i> 6-Month
+                    Roadmap & Career Progression</h3>
+                <div class="position-relative mb-4 mt-2">
+                    <div class="progress" style="height: 6px; background-color: rgba(0, 109, 171, 0.08) !important;">
+                        <div class="progress-bar bg-blue" role="progressbar" style="width: 100%;" aria-valuenow="100"
+                            aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="row row-cols-3 text-center position-relative" style="margin-top: -15px;">
+                        <div class="col">
+                            <div class="d-inline-block rounded-circle bg-blue text-white shadow font-bold mb-2"
+                                style="width: 32px; height: 32px; line-height: 32px;">1</div>
+                            <h5 class="h6 mb-1 font-bold text-blue">Phase 1: Core Logic & UI</h5>
+                            <p class="small text-secondary mb-0">Frontend UI, databases, and coding logic (Months 1-2)
+                            </p>
+                        </div>
+                        <div class="col">
+                            <div class="d-inline-block rounded-circle bg-orange text-white shadow font-bold mb-2"
+                                style="width: 32px; height: 32px; line-height: 32px;">2</div>
+                            <h5 class="h6 mb-1 font-bold text-orange">Phase 2: Backend & MVC</h5>
+                            <p class="small text-secondary mb-0">Advanced frameworks and API integrations (Months 3-4)
+                            </p>
+                        </div>
+                        <div class="col">
+                            <div class="d-inline-block rounded-circle bg-green text-white shadow font-bold mb-2"
+                                style="width: 32px; height: 32px; line-height: 32px;">3</div>
+                            <h5 class="h6 mb-1 font-bold text-green">Phase 3: Live Hosting & Placement</h5>
+                            <p class="small text-secondary mb-0">MNC interview preparation and active referrals (Months
+                                5-6)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advanced Common Training Accordion & Program Support -->
+            <div class="row g-4 mb-5">
+                <!-- Advanced Common Module (Accordion) -->
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="glass-card p-4 h-100">
+                        <span class="badge bg-orange mb-3">All Student Bootcamps</span>
+                        <h3 class="h4 mb-3 text-orange"><i class="bi bi-fire me-2"></i> Advanced 45-Day Common Training
+                        </h3>
+                        <p class="text-secondary small mb-4">
+                            All students enrolled in any 6-month Full Stack program receive this common intensive module
+                            to master core web API protocols and integration workflows:
+                        </p>
+
+                        <div class="accordion" id="advancedAccordion">
+                            <div
+                                class="accordion-item accordion-item-custom border border-light-subtle shadow-sm rounded mb-2">
+                                <h4 class="accordion-header">
+                                    <button class="accordion-button accordion-button-custom" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#collapseAdv1" aria-expanded="true"
+                                        aria-controls="collapseAdv1">
+                                        <i class="bi bi-code-slash text-blue me-2"></i> Client-Side Scripting & Dynamic
+                                        UI
+                                    </button>
+                                </h4>
+                                <div id="collapseAdv1" class="accordion-collapse collapse show"
+                                    data-bs-parent="#advancedAccordion">
+                                    <div class="accordion-body text-secondary small">
+                                        Learn jQuery DOM traversal, event handling, AJAX asynchronous scripting, JSON
+                                        data processing, and client-side AngularJS framework setup.
+                                    </div>
+                                </div>
+                            </div>
+                            <div
+                                class="accordion-item accordion-item-custom border border-light-subtle shadow-sm rounded">
+                                <h4 class="accordion-header">
+                                    <button class="accordion-button accordion-button-custom collapsed" type="button"
+                                        data-bs-toggle="collapse" data-bs-target="#collapseAdv2" aria-expanded="false"
+                                        aria-controls="collapseAdv2">
+                                        <i class="bi bi-link-45deg text-blue me-2"></i> Professional API Integrations
+                                    </button>
+                                </h4>
+                                <div id="collapseAdv2" class="accordion-collapse collapse"
+                                    data-bs-parent="#advancedAccordion">
+                                    <div class="accordion-body text-secondary small">
+                                        Hands-on integration of essential corporate APIs: Payment Gateways
+                                        (Razorpay/Paytm), Social Login APIs, SMS Gateway APIs, Email Sending APIs, and
+                                        Live Chat APIs.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extra Support & Certificates -->
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <span class="badge bg-green mb-3">Career Credentials</span>
+                            <h3 class="h4 mb-3 text-green"><i class="bi bi-award-fill me-2"></i> Certificate & Career
+                                Support</h3>
+                            <p class="text-secondary small mb-4">
+                                In addition to coding classes, students gain professional experience letters and global
+                                credentials to clear MNC screening processes:
+                            </p>
+                            <ul class="list-unstyled d-flex flex-column gap-2 text-secondary small mb-0">
+                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>1 Live Client
+                                        Project:</strong> Real hosted app on active servers.</li>
+                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>2 Major
+                                        Projects:</strong> Full scale portfolio applications.</li>
+                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>6 Months Experience
+                                        Letter:</strong> Verified developer cell credentials.</li>
+                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>Minimum 10 Job
+                                        Interviews:</strong> Direct referral channels in top IT hubs.</li>
+                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>6 Months Course
+                                        Certificate:</strong> ISO-certified authority credential.</li>
+                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>Hosting & Server
+                                        Management:</strong> Deploy, manage cPanel, FTP and DB systems.</li>
+                            </ul>
+                        </div>
+                        <div class="mt-4 pt-3 border-top">
+                            <h5 class="h6 font-bold text-blue mb-2"><i class="bi bi-chat-left-heart me-1"></i> Extra
+                                Curricular Training:</h5>
+                            <p class="small text-secondary mb-0">Git/GitHub, Postman API Testing, AI Chatbot
+                                Integrations, Personality Drills, and Mock Interview evaluation labs.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid of 7 Tech Cards -->
+            <h3 class="h4 mb-4 font-bold text-center text-blue"><i class="bi bi-braces me-2"></i> Choose Your
+                Specialization Path</h3>
+            <div class="row g-4 justify-content-center">
+                <!-- Card 1: Python Full Stack -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="p-2 bg-blue-subtle rounded-3 text-blue fs-3 leading-none d-flex align-items-center justify-content-center"
+                                    style="width: 48px; height: 48px;">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                                        alt="Python Logo" style="height: 32px; width: auto;">
+                                </div>
+                                <span class="badge bg-blue">₹25,000</span>
+                            </div>
+                            <h4 class="h5 mb-2 font-bold text-dark">Python Full Stack</h4>
+                            <p class="small text-secondary mb-3">Build enterprise-ready web applications using Django
+                                framework and MVC structures.</p>
+
+                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="badge bg-light text-dark border">Python OOPs</span>
+                                <span class="badge bg-light text-dark border">Django MVC</span>
+                                <span class="badge bg-light text-dark border">Python Web API</span>
+                            </div>
+                        </div>
+                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
+                                <span class="small text-blue font-bold">Django, REST APIs, OOPs Architecture</span>
+                            </div>
+                            <a href="https://thedigicoders.com/registration" target="_blank"
+                                class="btn btn-sm btn-premium btn-blue-grad py-1.5 px-3 mb-0"
+                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: PHP Full Stack -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="p-2 bg-orange-subtle rounded-3 text-orange fs-3 leading-none d-flex align-items-center justify-content-center"
+                                    style="width: 48px; height: 48px;">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"
+                                        alt="PHP Logo" style="height: 32px; width: auto;">
+                                </div>
+                                <span class="badge bg-orange">₹25,000</span>
+                            </div>
+                            <h4 class="h5 mb-2 font-bold text-dark">PHP Full Stack</h4>
+                            <p class="small text-secondary mb-3">Master structural backend coding, custom CMS design,
+                                and the Laravel framework.</p>
+
+                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="badge bg-light text-dark border">Advanced PHP</span>
+                                <span class="badge bg-light text-dark border">Laravel MVC</span>
+                                <span class="badge bg-light text-dark border">WordPress Dev</span>
+                            </div>
+                        </div>
+                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
+                                <span class="small text-orange font-bold">Laravel Framework, Custom CMS, APIs</span>
+                            </div>
+                            <a href="https://thedigicoders.com/registration" target="_blank"
+                                class="btn btn-sm btn-premium btn-orange-grad py-1.5 px-3 mb-0"
+                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Java Full Stack -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="p-2 bg-green-subtle rounded-3 text-green fs-3 leading-none d-flex align-items-center justify-content-center"
+                                    style="width: 48px; height: 48px;">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                                        alt="Java Logo" style="height: 32px; width: auto;">
+                                </div>
+                                <span class="badge bg-green">₹25,000</span>
+                            </div>
+                            <h4 class="h5 mb-2 font-bold text-dark">Java Full Stack</h4>
+                            <p class="small text-secondary mb-3">Build high-performance secure enterprise cloud systems
+                                using Spring framework.</p>
+
+                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="badge bg-light text-dark border">Advance JSP</span>
+                                <span class="badge bg-light text-dark border">Spring MVC</span>
+                                <span class="badge bg-light text-dark border">Java Web API</span>
+                            </div>
+                        </div>
+                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
+                                <span class="small text-green font-bold">Enterprise Java, Spring Boot, REST APIs</span>
+                            </div>
+                            <a href="https://thedigicoders.com/registration" target="_blank"
+                                class="btn btn-sm btn-premium btn-green-grad py-1.5 px-3 mb-0"
+                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: ASP.NET Development -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="p-2 bg-blue-subtle rounded-3 text-blue fs-3 leading-none d-flex align-items-center justify-content-center"
+                                    style="width: 48px; height: 48px;">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg"
+                                        alt=".NET Logo" style="height: 32px; width: auto;">
+                                </div>
+                                <span class="badge bg-blue">₹25,000</span>
+                            </div>
+                            <h4 class="h5 mb-2 font-bold text-dark">ASP.NET Development</h4>
+                            <p class="small text-secondary mb-3">Create robust secure enterprise web apps with C# and
+                                Entity Framework Core.</p>
+
+                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="badge bg-light text-dark border">C# & EF Core</span>
+                                <span class="badge bg-light text-dark border">.NET Core MVC</span>
+                                <span class="badge bg-light text-dark border">Web API & Angular</span>
+                            </div>
+                        </div>
+                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
+                                <span class="small text-blue font-bold">Full Stack .NET, MVC, EF Core Databases</span>
+                            </div>
+                            <a href="https://thedigicoders.com/registration" target="_blank"
+                                class="btn btn-sm btn-premium btn-blue-grad py-1.5 px-3 mb-0"
+                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: Flutter Development -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="p-2 bg-orange-subtle rounded-3 text-orange fs-3 leading-none d-flex align-items-center justify-content-center"
+                                    style="width: 48px; height: 48px;">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg"
+                                        alt="Flutter Logo" style="height: 32px; width: auto;">
+                                </div>
+                                <span class="badge bg-orange">₹30,000</span>
+                            </div>
+                            <h4 class="h5 mb-2 font-bold text-dark">Flutter App Development</h4>
+                            <p class="small text-secondary mb-3">Code native iOS and Android apps from a single clean
+                                Dart codebase with Firebase.</p>
+
+                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="badge bg-light text-dark border">Dart Coding</span>
+                                <span class="badge bg-light text-dark border">Flutter UI/UX</span>
+                                <span class="badge bg-light text-dark border">Firebase & API</span>
+                            </div>
+                        </div>
+                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
+                                <span class="small text-orange font-bold">Cross Platform Apps, Firebase, UI
+                                    Design</span>
+                            </div>
+                            <a href="https://thedigicoders.com/registration" target="_blank"
+                                class="btn btn-sm btn-premium btn-orange-grad py-1.5 px-3 mb-0"
+                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: Android App Development -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="p-2 bg-green-subtle rounded-3 text-green fs-3 leading-none d-flex align-items-center justify-content-center"
+                                    style="width: 48px; height: 48px;">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg"
+                                        alt="Android Logo" style="height: 32px; width: auto;">
+                                </div>
+                                <span class="badge bg-green">₹30,000</span>
+                            </div>
+                            <h4 class="h5 mb-2 font-bold text-dark">Android App Development</h4>
+                            <p class="small text-secondary mb-3">Build high-performance native apps using Kotlin and
+                                standard SDK integrations.</p>
+
+                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="badge bg-light text-dark border">Kotlin & Intents</span>
+                                <span class="badge bg-light text-dark border">Push API integration</span>
+                                <span class="badge bg-light text-dark border">Play Store Listing</span>
+                            </div>
+                        </div>
+                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
+                                <span class="small text-green font-bold">Native Android, Kotlin, Play Store
+                                    Publish</span>
+                            </div>
+                            <a href="https://thedigicoders.com/registration" target="_blank"
+                                class="btn btn-sm btn-premium btn-green-grad py-1.5 px-3 mb-0"
+                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7: MERN Stack Development -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="p-2 bg-blue-subtle rounded-3 text-blue fs-3 leading-none d-flex align-items-center justify-content-center"
+                                    style="width: 48px; height: 48px;">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                                        alt="React Logo" style="height: 32px; width: auto;">
+                                </div>
+                                <span class="badge bg-blue">₹30,000</span>
+                            </div>
+                            <h4 class="h5 mb-2 font-bold text-dark">MERN Stack Development</h4>
+                            <p class="small text-secondary mb-3">Build ultra-fast single page web apps with MongoDB,
+                                Express, React, and Node.js.</p>
+
+                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="badge bg-light text-dark border">React.js Frontend</span>
+                                <span class="badge bg-light text-dark border">Node & Express API</span>
+                                <span class="badge bg-light text-dark border">MongoDB Database</span>
+                            </div>
+                        </div>
+                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
+                                <span class="small text-blue font-bold">Modern Web Architecture, Node API, React
+                                    UI</span>
+                            </div>
+                            <a href="https://thedigicoders.com/registration" target="_blank"
+                                class="btn btn-sm btn-premium btn-blue-grad py-1.5 px-3 mb-0"
+                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8: UI/UX & Frontend Development -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="700">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="p-2 bg-orange-subtle rounded-3 text-orange fs-3 leading-none d-flex align-items-center justify-content-center"
+                                    style="width: 48px; height: 48px;">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
+                                        alt="Figma Logo" style="height: 32px; width: auto;">
+                                </div>
+                                <span class="badge bg-orange">₹25,000</span>
+                            </div>
+                            <h4 class="h5 mb-2 font-bold text-dark">UI/UX & Frontend Development</h4>
+                            <p class="small text-secondary mb-3">Master layout prototyping, styling frameworks, and
+                                responsive client-side development.</p>
+
+                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="badge bg-light text-dark border">Figma UI/UX</span>
+                                <span class="badge bg-light text-dark border">Tailwind & ES6</span>
+                                <span class="badge bg-light text-dark border">React.js Frontend</span>
+                            </div>
+                        </div>
+                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
+                                <span class="small text-orange font-bold">Interface Prototyping, Responsive Layouts,
+                                    User Journey Maps</span>
+                            </div>
+                            <a href="https://thedigicoders.com/registration" target="_blank"
+                                class="btn btn-sm btn-premium btn-orange-grad py-1.5 px-3 mb-0"
+                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9: AI/ML & Data Science Full Stack -->
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="800">
+                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
+                        <div>
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <div class="p-2 bg-green-subtle rounded-3 text-green fs-3 leading-none d-flex align-items-center justify-content-center"
+                                    style="width: 48px; height: 48px;">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                                        alt="Python Logo" style="height: 32px; width: auto;">
+                                </div>
+                                <span class="badge bg-green">₹30,000</span>
+                            </div>
+                            <h4 class="h5 mb-2 font-bold text-dark">AI/ML & Data Science</h4>
+                            <p class="small text-secondary mb-3">Program statistical models, neural networks, and clean
+                                data pipelines using Python.</p>
+
+                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="badge bg-light text-dark border">Python & Pandas</span>
+                                <span class="badge bg-light text-dark border">Scikit-Learn ML</span>
+                                <span class="badge bg-light text-dark border">TensorFlow Deep Learning</span>
+                            </div>
+                        </div>
+                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
+                                <span class="small text-green font-bold">Data Analytics, Neural Networks, Model
+                                    Optimization</span>
+                            </div>
+                            <a href="https://thedigicoders.com/registration" target="_blank"
+                                class="btn btn-sm btn-premium btn-green-grad py-1.5 px-3 mb-0"
+                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAREER-ORIENTED FULL STACK PROGRAMS (6 MONTHS) -->
     <section id="professional-courses">
         <div class="container">
             <div class="section-header mx-auto text-center">
@@ -2215,472 +2688,6 @@ digicoders summer training kanpur
         </div>
     </section>
 
-    <!-- CAREER-ORIENTED FULL STACK PROGRAMS (6 MONTHS) -->
-    <section id="fullstack-programs" class="py-5 bg-white border-top border-bottom">
-        <div class="container">
-            <!-- Header -->
-            <div class="section-header mx-auto text-center mb-5">
-                <span class="badge bg-green-subtle text-green px-3 py-2 rounded-pill mb-2 font-semibold">Full Stack
-                    Development (6 Months)</span>
-                <h2 class="section-title center">6-Month Full Stack Web & App Development Program</h2>
-                <p class="text-secondary leading-relaxed mb-0">
-                    Become an industry-ready software engineer. Master front-end, back-end, databases, and mobile app
-                    ecosystems with live deployments and direct placement referrals.
-                </p>
-            </div>
-
-            <!-- Timeline / Progress UI -->
-            <div class="glass-card p-4 mb-5 shadow-sm" data-aos="fade-up">
-                <h3 class="h5 mb-4 text-center font-bold text-blue"><i class="bi bi-clock-history me-2"></i> 6-Month
-                    Roadmap & Career Progression</h3>
-                <div class="position-relative mb-4 mt-2">
-                    <div class="progress" style="height: 6px; background-color: rgba(0, 109, 171, 0.08) !important;">
-                        <div class="progress-bar bg-blue" role="progressbar" style="width: 100%;" aria-valuenow="100"
-                            aria-valuemin="0" aria-valuemax="100"></div>
-                    </div>
-                    <div class="row row-cols-3 text-center position-relative" style="margin-top: -15px;">
-                        <div class="col">
-                            <div class="d-inline-block rounded-circle bg-blue text-white shadow font-bold mb-2"
-                                style="width: 32px; height: 32px; line-height: 32px;">1</div>
-                            <h5 class="h6 mb-1 font-bold text-blue">Phase 1: Core Logic & UI</h5>
-                            <p class="small text-secondary mb-0">Frontend UI, databases, and coding logic (Months 1-2)
-                            </p>
-                        </div>
-                        <div class="col">
-                            <div class="d-inline-block rounded-circle bg-orange text-white shadow font-bold mb-2"
-                                style="width: 32px; height: 32px; line-height: 32px;">2</div>
-                            <h5 class="h6 mb-1 font-bold text-orange">Phase 2: Backend & MVC</h5>
-                            <p class="small text-secondary mb-0">Advanced frameworks and API integrations (Months 3-4)
-                            </p>
-                        </div>
-                        <div class="col">
-                            <div class="d-inline-block rounded-circle bg-green text-white shadow font-bold mb-2"
-                                style="width: 32px; height: 32px; line-height: 32px;">3</div>
-                            <h5 class="h6 mb-1 font-bold text-green">Phase 3: Live Hosting & Placement</h5>
-                            <p class="small text-secondary mb-0">MNC interview preparation and active referrals (Months
-                                5-6)</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Advanced Common Training Accordion & Program Support -->
-            <div class="row g-4 mb-5">
-                <!-- Advanced Common Module (Accordion) -->
-                <div class="col-lg-6" data-aos="fade-right">
-                    <div class="glass-card p-4 h-100">
-                        <span class="badge bg-orange mb-3">All Student Bootcamps</span>
-                        <h3 class="h4 mb-3 text-orange"><i class="bi bi-fire me-2"></i> Advanced 45-Day Common Training
-                        </h3>
-                        <p class="text-secondary small mb-4">
-                            All students enrolled in any 6-month Full Stack program receive this common intensive module
-                            to master core web API protocols and integration workflows:
-                        </p>
-
-                        <div class="accordion" id="advancedAccordion">
-                            <div
-                                class="accordion-item accordion-item-custom border border-light-subtle shadow-sm rounded mb-2">
-                                <h4 class="accordion-header">
-                                    <button class="accordion-button accordion-button-custom" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#collapseAdv1" aria-expanded="true"
-                                        aria-controls="collapseAdv1">
-                                        <i class="bi bi-code-slash text-blue me-2"></i> Client-Side Scripting & Dynamic
-                                        UI
-                                    </button>
-                                </h4>
-                                <div id="collapseAdv1" class="accordion-collapse collapse show"
-                                    data-bs-parent="#advancedAccordion">
-                                    <div class="accordion-body text-secondary small">
-                                        Learn jQuery DOM traversal, event handling, AJAX asynchronous scripting, JSON
-                                        data processing, and client-side AngularJS framework setup.
-                                    </div>
-                                </div>
-                            </div>
-                            <div
-                                class="accordion-item accordion-item-custom border border-light-subtle shadow-sm rounded">
-                                <h4 class="accordion-header">
-                                    <button class="accordion-button accordion-button-custom collapsed" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#collapseAdv2" aria-expanded="false"
-                                        aria-controls="collapseAdv2">
-                                        <i class="bi bi-link-45deg text-blue me-2"></i> Professional API Integrations
-                                    </button>
-                                </h4>
-                                <div id="collapseAdv2" class="accordion-collapse collapse"
-                                    data-bs-parent="#advancedAccordion">
-                                    <div class="accordion-body text-secondary small">
-                                        Hands-on integration of essential corporate APIs: Payment Gateways
-                                        (Razorpay/Paytm), Social Login APIs, SMS Gateway APIs, Email Sending APIs, and
-                                        Live Chat APIs.
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Extra Support & Certificates -->
-                <div class="col-lg-6" data-aos="fade-left">
-                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <span class="badge bg-green mb-3">Career Credentials</span>
-                            <h3 class="h4 mb-3 text-green"><i class="bi bi-award-fill me-2"></i> Certificate & Career
-                                Support</h3>
-                            <p class="text-secondary small mb-4">
-                                In addition to coding classes, students gain professional experience letters and global
-                                credentials to clear MNC screening processes:
-                            </p>
-                            <ul class="list-unstyled d-flex flex-column gap-2 text-secondary small mb-0">
-                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>1 Live Client
-                                        Project:</strong> Real hosted app on active servers.</li>
-                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>2 Major
-                                        Projects:</strong> Full scale portfolio applications.</li>
-                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>6 Months Experience
-                                        Letter:</strong> Verified developer cell credentials.</li>
-                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>Minimum 10 Job
-                                        Interviews:</strong> Direct referral channels in top IT hubs.</li>
-                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>6 Months Course
-                                        Certificate:</strong> ISO-certified authority credential.</li>
-                                <li><i class="bi bi-check-circle-fill text-green me-2"></i><strong>Hosting & Server
-                                        Management:</strong> Deploy, manage cPanel, FTP and DB systems.</li>
-                            </ul>
-                        </div>
-                        <div class="mt-4 pt-3 border-top">
-                            <h5 class="h6 font-bold text-blue mb-2"><i class="bi bi-chat-left-heart me-1"></i> Extra
-                                Curricular Training:</h5>
-                            <p class="small text-secondary mb-0">Git/GitHub, Postman API Testing, AI Chatbot
-                                Integrations, Personality Drills, and Mock Interview evaluation labs.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Grid of 7 Tech Cards -->
-            <h3 class="h4 mb-4 font-bold text-center text-blue"><i class="bi bi-braces me-2"></i> Choose Your
-                Specialization Path</h3>
-            <div class="row g-4 justify-content-center">
-                <!-- Card 1: Python Full Stack -->
-                <div class="col-md-6 col-lg-4" data-aos="zoom-in">
-                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div class="p-2 bg-blue-subtle rounded-3 text-blue fs-3 leading-none d-flex align-items-center justify-content-center"
-                                    style="width: 48px; height: 48px;">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                                        alt="Python Logo" style="height: 32px; width: auto;">
-                                </div>
-                                <span class="badge bg-blue">₹25,000</span>
-                            </div>
-                            <h4 class="h5 mb-2 font-bold text-dark">Python Full Stack</h4>
-                            <p class="small text-secondary mb-3">Build enterprise-ready web applications using Django
-                                framework and MVC structures.</p>
-
-                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                <span class="badge bg-light text-dark border">Python OOPs</span>
-                                <span class="badge bg-light text-dark border">Django MVC</span>
-                                <span class="badge bg-light text-dark border">Python Web API</span>
-                            </div>
-                        </div>
-                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
-                                <span class="small text-blue font-bold">Django, REST APIs, OOPs Architecture</span>
-                            </div>
-                            <a href="https://thedigicoders.com/registration" target="_blank"
-                                class="btn btn-sm btn-premium btn-blue-grad py-1.5 px-3 mb-0"
-                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 2: PHP Full Stack -->
-                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div class="p-2 bg-orange-subtle rounded-3 text-orange fs-3 leading-none d-flex align-items-center justify-content-center"
-                                    style="width: 48px; height: 48px;">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"
-                                        alt="PHP Logo" style="height: 32px; width: auto;">
-                                </div>
-                                <span class="badge bg-orange">₹25,000</span>
-                            </div>
-                            <h4 class="h5 mb-2 font-bold text-dark">PHP Full Stack</h4>
-                            <p class="small text-secondary mb-3">Master structural backend coding, custom CMS design,
-                                and the Laravel framework.</p>
-
-                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                <span class="badge bg-light text-dark border">Advanced PHP</span>
-                                <span class="badge bg-light text-dark border">Laravel MVC</span>
-                                <span class="badge bg-light text-dark border">WordPress Dev</span>
-                            </div>
-                        </div>
-                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
-                                <span class="small text-orange font-bold">Laravel Framework, Custom CMS, APIs</span>
-                            </div>
-                            <a href="https://thedigicoders.com/registration" target="_blank"
-                                class="btn btn-sm btn-premium btn-orange-grad py-1.5 px-3 mb-0"
-                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 3: Java Full Stack -->
-                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div class="p-2 bg-green-subtle rounded-3 text-green fs-3 leading-none d-flex align-items-center justify-content-center"
-                                    style="width: 48px; height: 48px;">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
-                                        alt="Java Logo" style="height: 32px; width: auto;">
-                                </div>
-                                <span class="badge bg-green">₹25,000</span>
-                            </div>
-                            <h4 class="h5 mb-2 font-bold text-dark">Java Full Stack</h4>
-                            <p class="small text-secondary mb-3">Build high-performance secure enterprise cloud systems
-                                using Spring framework.</p>
-
-                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                <span class="badge bg-light text-dark border">Advance JSP</span>
-                                <span class="badge bg-light text-dark border">Spring MVC</span>
-                                <span class="badge bg-light text-dark border">Java Web API</span>
-                            </div>
-                        </div>
-                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
-                                <span class="small text-green font-bold">Enterprise Java, Spring Boot, REST APIs</span>
-                            </div>
-                            <a href="https://thedigicoders.com/registration" target="_blank"
-                                class="btn btn-sm btn-premium btn-green-grad py-1.5 px-3 mb-0"
-                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 4: ASP.NET Development -->
-                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div class="p-2 bg-blue-subtle rounded-3 text-blue fs-3 leading-none d-flex align-items-center justify-content-center"
-                                    style="width: 48px; height: 48px;">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dot-net/dot-net-original.svg"
-                                        alt=".NET Logo" style="height: 32px; width: auto;">
-                                </div>
-                                <span class="badge bg-blue">₹25,000</span>
-                            </div>
-                            <h4 class="h5 mb-2 font-bold text-dark">ASP.NET Development</h4>
-                            <p class="small text-secondary mb-3">Create robust secure enterprise web apps with C# and
-                                Entity Framework Core.</p>
-
-                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                <span class="badge bg-light text-dark border">C# & EF Core</span>
-                                <span class="badge bg-light text-dark border">.NET Core MVC</span>
-                                <span class="badge bg-light text-dark border">Web API & Angular</span>
-                            </div>
-                        </div>
-                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
-                                <span class="small text-blue font-bold">Full Stack .NET, MVC, EF Core Databases</span>
-                            </div>
-                            <a href="https://thedigicoders.com/registration" target="_blank"
-                                class="btn btn-sm btn-premium btn-blue-grad py-1.5 px-3 mb-0"
-                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 5: Flutter Development -->
-                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="400">
-                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div class="p-2 bg-orange-subtle rounded-3 text-orange fs-3 leading-none d-flex align-items-center justify-content-center"
-                                    style="width: 48px; height: 48px;">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg"
-                                        alt="Flutter Logo" style="height: 32px; width: auto;">
-                                </div>
-                                <span class="badge bg-orange">₹30,000</span>
-                            </div>
-                            <h4 class="h5 mb-2 font-bold text-dark">Flutter App Development</h4>
-                            <p class="small text-secondary mb-3">Code native iOS and Android apps from a single clean
-                                Dart codebase with Firebase.</p>
-
-                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                <span class="badge bg-light text-dark border">Dart Coding</span>
-                                <span class="badge bg-light text-dark border">Flutter UI/UX</span>
-                                <span class="badge bg-light text-dark border">Firebase & API</span>
-                            </div>
-                        </div>
-                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
-                                <span class="small text-orange font-bold">Cross Platform Apps, Firebase, UI
-                                    Design</span>
-                            </div>
-                            <a href="https://thedigicoders.com/registration" target="_blank"
-                                class="btn btn-sm btn-premium btn-orange-grad py-1.5 px-3 mb-0"
-                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 6: Android App Development -->
-                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="500">
-                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div class="p-2 bg-green-subtle rounded-3 text-green fs-3 leading-none d-flex align-items-center justify-content-center"
-                                    style="width: 48px; height: 48px;">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg"
-                                        alt="Android Logo" style="height: 32px; width: auto;">
-                                </div>
-                                <span class="badge bg-green">₹30,000</span>
-                            </div>
-                            <h4 class="h5 mb-2 font-bold text-dark">Android App Development</h4>
-                            <p class="small text-secondary mb-3">Build high-performance native apps using Kotlin and
-                                standard SDK integrations.</p>
-
-                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                <span class="badge bg-light text-dark border">Kotlin & Intents</span>
-                                <span class="badge bg-light text-dark border">Push API integration</span>
-                                <span class="badge bg-light text-dark border">Play Store Listing</span>
-                            </div>
-                        </div>
-                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
-                                <span class="small text-green font-bold">Native Android, Kotlin, Play Store
-                                    Publish</span>
-                            </div>
-                            <a href="https://thedigicoders.com/registration" target="_blank"
-                                class="btn btn-sm btn-premium btn-green-grad py-1.5 px-3 mb-0"
-                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 7: MERN Stack Development -->
-                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="600">
-                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div class="p-2 bg-blue-subtle rounded-3 text-blue fs-3 leading-none d-flex align-items-center justify-content-center"
-                                    style="width: 48px; height: 48px;">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
-                                        alt="React Logo" style="height: 32px; width: auto;">
-                                </div>
-                                <span class="badge bg-blue">₹30,000</span>
-                            </div>
-                            <h4 class="h5 mb-2 font-bold text-dark">MERN Stack Development</h4>
-                            <p class="small text-secondary mb-3">Build ultra-fast single page web apps with MongoDB,
-                                Express, React, and Node.js.</p>
-
-                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                <span class="badge bg-light text-dark border">React.js Frontend</span>
-                                <span class="badge bg-light text-dark border">Node & Express API</span>
-                                <span class="badge bg-light text-dark border">MongoDB Database</span>
-                            </div>
-                        </div>
-                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
-                                <span class="small text-blue font-bold">Modern Web Architecture, Node API, React
-                                    UI</span>
-                            </div>
-                            <a href="https://thedigicoders.com/registration" target="_blank"
-                                class="btn btn-sm btn-premium btn-blue-grad py-1.5 px-3 mb-0"
-                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 8: UI/UX & Frontend Development -->
-                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="700">
-                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div class="p-2 bg-orange-subtle rounded-3 text-orange fs-3 leading-none d-flex align-items-center justify-content-center"
-                                    style="width: 48px; height: 48px;">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
-                                        alt="Figma Logo" style="height: 32px; width: auto;">
-                                </div>
-                                <span class="badge bg-orange">₹25,000</span>
-                            </div>
-                            <h4 class="h5 mb-2 font-bold text-dark">UI/UX & Frontend Development</h4>
-                            <p class="small text-secondary mb-3">Master layout prototyping, styling frameworks, and
-                                responsive client-side development.</p>
-
-                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                <span class="badge bg-light text-dark border">Figma UI/UX</span>
-                                <span class="badge bg-light text-dark border">Tailwind & ES6</span>
-                                <span class="badge bg-light text-dark border">React.js Frontend</span>
-                            </div>
-                        </div>
-                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
-                                <span class="small text-orange font-bold">Interface Prototyping, Responsive Layouts,
-                                    User Journey Maps</span>
-                            </div>
-                            <a href="https://thedigicoders.com/registration" target="_blank"
-                                class="btn btn-sm btn-premium btn-orange-grad py-1.5 px-3 mb-0"
-                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Card 9: AI/ML & Data Science Full Stack -->
-                <div class="col-md-6 col-lg-4" data-aos="zoom-in" data-aos-delay="800">
-                    <div class="glass-card p-4 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between mb-3">
-                                <div class="p-2 bg-green-subtle rounded-3 text-green fs-3 leading-none d-flex align-items-center justify-content-center"
-                                    style="width: 48px; height: 48px;">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
-                                        alt="Python Logo" style="height: 32px; width: auto;">
-                                </div>
-                                <span class="badge bg-green">₹30,000</span>
-                            </div>
-                            <h4 class="h5 mb-2 font-bold text-dark">AI/ML & Data Science</h4>
-                            <p class="small text-secondary mb-3">Program statistical models, neural networks, and clean
-                                data pipelines using Python.</p>
-
-                            <h5 class="small font-bold text-orange mb-2">Core Modules:</h5>
-                            <div class="d-flex flex-wrap gap-1 mb-3">
-                                <span class="badge bg-light text-dark border">Python & Pandas</span>
-                                <span class="badge bg-light text-dark border">Scikit-Learn ML</span>
-                                <span class="badge bg-light text-dark border">TensorFlow Deep Learning</span>
-                            </div>
-                        </div>
-                        <div class="border-top pt-3 d-flex align-items-center justify-content-between">
-                            <div>
-                                <span class="small font-semibold text-secondary d-block mb-1">Key Skills:</span>
-                                <span class="small text-green font-bold">Data Analytics, Neural Networks, Model
-                                    Optimization</span>
-                            </div>
-                            <a href="https://thedigicoders.com/registration" target="_blank"
-                                class="btn btn-sm btn-premium btn-green-grad py-1.5 px-3 mb-0"
-                                style="border-radius: 8px; font-size: 12px; flex-shrink: 0; margin-left: 10px;">Enroll</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- PLACEMENT PROCESS -->
     <section id="placements">
         <div class="container">
@@ -2754,155 +2761,6 @@ digicoders summer training kanpur
         </div>
     </section>
 
-    <!-- PLACEMENTS SECTION -->
-    <section class="py-4 placements-section bg-light" id="placements-gallery">
-        <div class="container">
-            <div class="row align-items-end mb-3 mt-2" data-aos="fade-up">
-                <div class="col-md-8 text-center text-md-start">
-                    <span class="badge bg-orange-subtle text-orange px-3 py-2 rounded-pill mb-2 font-semibold">Success Stories</span>
-                    <h2 class="fw-bold h2 mt-2" style="font-family: 'Montserrat', sans-serif;">Our Job Placements</h2>
-                    <p class="text-secondary mb-0">Read the real success stories of students who completed their training at DigiCoders and landed premium IT roles.</p>
-                </div>
-                <div class="col-md-4 text-center text-md-end mt-3 mt-md-0">
-                    <a href="https://thedigicoders.com/placement" class="btn-glass-sm text-decoration-none" target="_blank" rel="noopener noreferrer">
-                        View All Placements <i class="bi bi-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Loader Skeletons (will be hidden once data is loaded) -->
-            <div id="placement-loading-skeletons" class="row g-4">
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="placement-skeleton-card" style="height: 300px; border-radius: 12px; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: skeletonLoading 1.5s infinite;"></div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6">
-                    <div class="placement-skeleton-card" style="height: 300px; border-radius: 12px; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: skeletonLoading 1.5s infinite;"></div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6 d-none d-md-block">
-                    <div class="placement-skeleton-card" style="height: 300px; border-radius: 12px; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: skeletonLoading 1.5s infinite;"></div>
-                </div>
-                <div class="col-lg-3 col-md-4 col-sm-6 d-none d-lg-block">
-                    <div class="placement-skeleton-card" style="height: 300px; border-radius: 12px; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: skeletonLoading 1.5s infinite;"></div>
-                </div>
-            </div>
-
-            <!-- Swiper Carousel Container (initially hidden, shown after API fetch) -->
-            <div id="placements-carousel-wrap" class="placements-swiper-container swiper d-none" data-aos="fade-up" data-aos-delay="100">
-                <div class="swiper-wrapper" id="placements-swiper-wrapper">
-                    <!-- Dynamic slides injected here -->
-                </div>
-            </div>
-
-            <!-- Error fallback state (initially hidden) -->
-            <div id="placements-error-fallback" class="text-center d-none py-4">
-                <div class="glass-card p-5 max-w-md mx-auto">
-                    <div class="text-warning mb-3">
-                        <i class="bi bi-exclamation-triangle fs-1"></i>
-                    </div>
-                    <h5 class="fw-bold mb-3">Unable to Load Placement Banners</h5>
-                    <p class="text-secondary mb-4">We are currently updating our job success stories. You can view our verified placement photos in the gallery below.</p>
-                    <a href="https://thedigicoders.com/placement" class="btn btn-sm btn-premium" target="_blank">View Placement Gallery</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const loadPlacements = async () => {
-                const skeletonContainer = document.getElementById('placement-loading-skeletons');
-                const carouselWrap = document.getElementById('placements-carousel-wrap');
-                const swiperWrapper = document.getElementById('placements-swiper-wrapper');
-                const errorFallback = document.getElementById('placements-error-fallback');
-
-                const endpoints = [
-                    'https://thedigicoders.com/api/placements?type=banner',
-                    'http://thedigicoders.com/api/placements?type=banner',
-                    'http://localhost/thedigicoders-com/api/placements?type=banner'
-                ];
-
-                let data = null;
-                for (const url of endpoints) {
-                    try {
-                        const response = await fetch(url);
-                        if (response.ok) {
-                            data = await response.json();
-                            console.log(`Successfully fetched placements from: ${url}`);
-                            break;
-                        }
-                    } catch (e) {
-                        console.warn(`Failed to fetch placements from ${url}:`, e);
-                    }
-                }
-
-                try {
-                    if (!data) {
-                        throw new Error('All placement API endpoints failed or returned non-200 responses.');
-                    }
-
-                    // Filter active placements where banner type is strictly "banner"
-                    // Fallback filtering to location if it exists in the future
-                    const activePlacements = data.filter(item => {
-                        const isValid = item.status === 'true' && item.banner === 'banner';
-                        const locationMatches = item.location ? item.location.toLowerCase().includes('kanpur') : true;
-                        return isValid && locationMatches;
-                    });
-
-                    if (activePlacements.length === 0) {
-                        throw new Error('No active placements found');
-                    }
-
-                    // Populate slides
-                    swiperWrapper.innerHTML = '';
-                    activePlacements.forEach(item => {
-                        const slide = document.createElement('div');
-                        slide.className = 'swiper-slide';
-                        slide.style.width = '300px';
-
-                        slide.innerHTML = `
-                                            <div class="placement-slide-card rounded-4 overflow-hidden shadow-sm border">
-                                                <img src="${item.photo}" 
-                                                     alt="${item.alt_text || item.title || 'Placement Success story'}" 
-                                                     title="${item.title || 'Placement Success story'}"
-                                                     class="img-fluid w-100"
-                                                     style="height: 300px; object-fit: cover;"
-                                                     loading="lazy" 
-                                                     onerror="this.parentElement.parentElement.style.display='none';">
-                                            </div>
-                                        `;
-                        swiperWrapper.appendChild(slide);
-                    });
-
-                    // Hide skeletons & show carousel wrap
-                    if (skeletonContainer) skeletonContainer.classList.add('d-none');
-                    if (carouselWrap) carouselWrap.classList.remove('d-none');
-
-                    // Initialize Swiper for placements
-                    if (typeof Swiper !== 'undefined') {
-                        new Swiper('.placements-swiper-container', {
-                            slidesPerView: 'auto',
-                            spaceBetween: 24,
-                            loop: true,
-                            speed: 5000,
-                            freeMode: true,
-                            autoplay: {
-                                delay: 0,
-                                disableOnInteraction: false,
-                            },
-                            allowTouchMove: true,
-                        });
-                    }
-
-                } catch (error) {
-                    console.error('Error loading placement data:', error);
-                    if (skeletonContainer) skeletonContainer.classList.add('d-none');
-                    if (errorFallback) errorFallback.classList.remove('d-none');
-                }
-            };
-
-            loadPlacements();
-        });
-    </script>
 
     <!-- SERVICES -->
     <section id="services">
@@ -3209,58 +3067,123 @@ digicoders summer training kanpur
                     days, and placement celebrations.</p>
             </div>
 
-            <!-- Beautiful Grid Layout: 3 Columns, 4:3 Aspect Ratio -->
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                <!-- Item 1: Core Development Lab -->
-                <div class="col" data-aos="zoom-in">
-                    <div class="gallery-item">
-                        <img src="{{ asset('images/campus/digicoders-campus-kanpur.jpg') }}"
-                            alt="Best IT/CS Summer Training Institute in Kanpur Campus Infrastructure - DigiCoders Technologies">
-                    </div>
-                </div>
+            <!-- Dynamic Kanpur Branch Gallery Grid -->
+            <div id="kanpur-gallery-grid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col"><div class="rounded-4 bg-light" style="height: 250px;"></div></div>
+                <div class="col"><div class="rounded-4 bg-light" style="height: 250px;"></div></div>
+                <div class="col"><div class="rounded-4 bg-light" style="height: 250px;"></div></div>
+            </div>
+        </div>
+    </section>
 
-                <!-- Item 2: MNC Placement Celebrations -->
-                <div class="col" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="gallery-item">
-                        <img src="{{ asset('images/campus/cs-it-industrial-training-kanpur.jpg') }}"
-                            alt="Industrial Summer Training in Kanpur for CS and IT Students Placement Drive - DigiCoders">
-                    </div>
-                </div>
+    <!-- SUCCESS STORIES SECTION -->
+    <section id="success-stories" class="py-5 bg-light">
+        <div class="container">
+            <div class="section-header mx-auto text-center mb-4" data-aos="fade-up">
+                <span class="badge bg-orange-subtle text-orange px-3 py-2 rounded-pill mb-2 font-semibold">Student Voices</span>
+                <br>
+                <h2 class="section-title center">Student Success Stories</h2>
+                <p class="text-secondary">Watch how DigiCoders Kanpur students transformed their careers with practical training and live projects.</p>
+            </div>
 
-                <!-- Item 3: ISO Project Verifications -->
-                <div class="col" data-aos="zoom-in" data-aos-delay="200">
-                    <div class="gallery-item">
-                        <img src="{{ asset('images/campus/digicoders-hr-department-kanpur.jpg') }}"
-                            alt="Best Software Development Training Company in Kanpur HR Department - DigiCoders">
-                    </div>
-                </div>
+            <div id="home-success-stories-grid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col"><div class="rounded-4 bg-white shadow-sm" style="height: 260px;"></div></div>
+                <div class="col"><div class="rounded-4 bg-white shadow-sm" style="height: 260px;"></div></div>
+                <div class="col"><div class="rounded-4 bg-white shadow-sm" style="height: 260px;"></div></div>
+            </div>
 
-                <!-- Item 4: Direct Project Presentation -->
-                <div class="col" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="gallery-item">
-                        <img src="{{ asset('images/campus/digicoders-students-learning-kanpur.jpg') }}"
-                            alt="PHP Laravel and MERN Stack Industrial Internship in Kanpur Students - DigiCoders">
-                    </div>
-                </div>
+            <div class="text-center mt-4">
+                <a href="{{ url('/success-stories') }}" class="btn btn-premium btn-orange-grad rounded-pill px-4 py-2 text-decoration-none">
+                    View All Success Stories <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
 
-                <!-- Item 5: Smart Classroom Training -->
-                <div class="col" data-aos="zoom-in" data-aos-delay="400">
-                    <div class="gallery-item">
-                        <img src="{{ asset('images/campus/best-it-training-institute-kanpur-classroom.jpg') }}"
-                            alt="Smart Classrooms and Labs at Best IT Course Training Institute in Kanpur - DigiCoders">
-                    </div>
+    <!-- Success Story Video Modal -->
+    <div class="modal fade" id="successStoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content bg-dark border-0 rounded-4 overflow-hidden">
+                <div class="modal-header border-0 pb-0">
+                    <h6 class="modal-title text-white" id="successStoryModalTitle">Success Story</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-
-                <!-- Item 6: HR Department & Placement Cell -->
-                <div class="col" data-aos="zoom-in" data-aos-delay="500">
-                    <div class="gallery-item">
-                        <img src="{{ asset('images/campus/digicoders-technologies-hr-department-kanpur.jpg') }}"
-                            alt="Direct Placement Drive and IT Job Interview Vetting in Kanpur - DigiCoders Technologies">
+                <div class="modal-body p-3">
+                    <div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+                        <iframe id="successStoryIframe" src="" title="Success Story Video" allow="autoplay; encrypted-media" allowfullscreen></iframe>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Load Kanpur Branch Activity Gallery
+            fetch('https://thedigicoders.com/api/branch-activities?branch=kanpur')
+                .then(res => res.json())
+                .then(json => {
+                    const grid = document.getElementById('kanpur-gallery-grid');
+                    if (!grid || !json.status || !Array.isArray(json.data) || json.data.length === 0) return;
+                    grid.innerHTML = json.data.map((item, idx) => `
+                        <div class="col" data-aos="zoom-in" data-aos-delay="${(idx % 3) * 100}">
+                            <div class="gallery-item position-relative overflow-hidden rounded-4 shadow-sm">
+                                <img src="${item.image_url}" alt="${item.activity_name || 'DigiCoders Kanpur Activity'}" loading="lazy" class="w-100 h-100 object-fit-cover">
+                                ${item.activity_name ? `<div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.75));"><small class="fw-semibold">${item.activity_name}</small></div>` : ''}
+                            </div>
+                        </div>
+                    `).join('') + `
+                        <div class="col" data-aos="zoom-in" data-aos-delay="${(json.data.length % 3) * 100}">
+                            <div class="gallery-item position-relative overflow-hidden rounded-4 shadow-sm" style="cursor:pointer;" onclick="openSuccessStoryModal('https://www.youtube.com/embed/Juq3J0xLpnA', 'DigiCoders Kanpur Campus')">
+                                <img src="https://img.youtube.com/vi/Juq3J0xLpnA/hqdefault.jpg" alt="DigiCoders Kanpur Video" loading="lazy" class="w-100 h-100 object-fit-cover">
+                                <div class="position-absolute top-50 start-50 translate-middle d-flex align-items-center justify-content-center rounded-circle bg-danger text-white shadow" style="width: 56px; height: 56px;">
+                                    <i class="bi bi-play-fill fs-3 ms-1"></i>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                })
+                .catch(err => console.error('Branch gallery error:', err));
+
+            // 2. Load 3 Success Stories
+            fetch('https://thedigicoders.com/api/success-stories?limit=3')
+                .then(res => res.json())
+                .then(json => {
+                    const grid = document.getElementById('home-success-stories-grid');
+                    if (!grid || !json.status || !Array.isArray(json.data) || json.data.length === 0) return;
+                    grid.innerHTML = json.data.map((item, idx) => {
+                        const title = item.title || 'DigiCoders Student Success Story';
+                        const thumb = item.thumbnail_maxres_url || item.thumbnail_url;
+                        return `
+                        <div class="col" data-aos="fade-up" data-aos-delay="${(idx % 3) * 100}">
+                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden story-video-card" style="cursor:pointer;" onclick="openSuccessStoryModal('${item.embed_url}', '${title.replace(/'/g, "\\'")}')">
+                                <div class="position-relative ratio ratio-16x9 bg-dark">
+                                    <img src="${thumb}" alt="${title}" loading="lazy" class="w-100 h-100 object-fit-cover" onerror="this.src='${item.thumbnail_url}'">
+                                    <div class="position-absolute top-50 start-50 translate-middle d-flex align-items-center justify-content-center rounded-circle bg-danger text-white shadow" style="width: 56px; height: 56px;">
+                                        <i class="bi bi-play-fill fs-3 ms-1"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join('');
+                })
+                .catch(err => console.error('Success stories error:', err));
+
+            const modalEl = document.getElementById('successStoryModal');
+            if (modalEl) {
+                modalEl.addEventListener('hidden.bs.modal', () => {
+                    document.getElementById('successStoryIframe').src = '';
+                });
+            }
+        });
+
+        function openSuccessStoryModal(embedUrl, title) {
+            document.getElementById('successStoryModalTitle').textContent = title || 'Success Story';
+            document.getElementById('successStoryIframe').src = embedUrl + '?autoplay=1';
+            const modal = new bootstrap.Modal(document.getElementById('successStoryModal'));
+            modal.show();
+        }
+    </script>
 
     <!-- FAQ SECTION -->
     <section id="faq">

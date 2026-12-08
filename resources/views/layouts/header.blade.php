@@ -13,9 +13,9 @@
             </span>
         </div>
         <div class="d-flex align-items-center gap-3 flex-wrap">
-            <span class="badge-admissions d-inline-flex align-items-center gap-1">
-                <i class="bi bi-rocket-takeoff-fill"></i> Admissions Open for 2026 – Enroll Now!
-            </span>
+            <a href="https://thedigicoders.com/registration" target="_blank" rel="noopener noreferrer" class="badge-admissions d-inline-flex align-items-center gap-1 text-decoration-none">
+                <i class="bi bi-rocket-takeoff-fill"></i> Admissions Open for Winter Training 2027 – Enroll Now!
+            </a>
             <div class="social-icons">
                 <a href="https://www.whatsapp.com/channel/0029VaDTIxW5EjxzOyubYT3l" target="_blank" class="social-icon-box whatsapp" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
                 <a href="https://www.instagram.com/digicoderstech" target="_blank" class="social-icon-box" aria-label="Instagram"><i class="bi bi-instagram"></i></a>

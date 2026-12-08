@@ -12,6 +12,10 @@ Route::get('/blogs', function () {
     return view('blog');
 })->name('blog');
 
+Route::get('/success-stories', function () {
+    return view('success-stories');
+})->name('success-stories');
+
 Route::get('/blog', function () {
     return redirect('/blogs', 301);
 });
