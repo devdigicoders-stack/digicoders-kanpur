@@ -360,8 +360,8 @@ digicoders summer training kanpur
                     <span>ISO 9001:2015 Certified Training with 100% Practical Lab Sessions on Live Client
                         Projects.</span>
                     <span class="separator">|</span>
-                    <span>Placement Drive Alert: Over 150+ students placed in top IT MNCs in the last quarter from
-                        our ongoing industrial batches.</span>
+                    <span>Placement Drive Alert: Over 400+ students placed in top IT company from our industrial
+                        training &amp; internship batches.</span>
                     <span class="separator">|</span>
                     <span>Dual Certifications awarded on successful completion of summer training and live project
                         development.</span>
@@ -376,8 +376,8 @@ digicoders summer training kanpur
                     <span>ISO 9001:2015 Certified Training with 100% Practical Lab Sessions on Live Client
                         Projects.</span>
                     <span class="separator">|</span>
-                    <span>Placement Drive Alert: Over 150+ students placed in top IT MNCs in the last quarter from
-                        our ongoing industrial batches.</span>
+                    <span>Placement Drive Alert: Over 400+ students placed in top IT company from our industrial
+                        training &amp; internship batches.</span>
                     <span class="separator">|</span>
                     <span>Dual Certifications awarded on successful completion of summer training and live project
                         development.</span>
