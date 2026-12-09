@@ -3067,6 +3067,9 @@ digicoders summer training kanpur
                     days, and placement celebrations.</p>
             </div>
 
+            <!-- Category Filter Buttons -->
+            <div id="kanpur-gallery-filters" class="d-flex flex-wrap justify-content-center gap-2 mb-4"></div>
+
             <!-- Dynamic Kanpur Branch Gallery Grid -->
             <div id="kanpur-gallery-grid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                 <div class="col"><div class="rounded-4 bg-light" style="height: 250px;"></div></div>
@@ -3119,29 +3122,72 @@ digicoders summer training kanpur
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. Load Kanpur Branch Activity Gallery
+            // 1. Load Kanpur Branch Activity Gallery with Category Filters
+            let allGalleryItems = [];
+            const renderGalleryItems = (items, includeVideo = true) => {
+                const grid = document.getElementById('kanpur-gallery-grid');
+                if (!grid) return;
+                if (!items.length && !includeVideo) {
+                    grid.innerHTML = '<div class="col-12 text-center py-4 text-secondary">No photos found in this category.</div>';
+                    return;
+                }
+                const photosHtml = items.map((item, idx) => `
+                    <div class="col" data-aos="zoom-in" data-aos-delay="${(idx % 3) * 100}">
+                        <div class="gallery-item position-relative overflow-hidden rounded-4 shadow-sm">
+                            <img src="${item.image_url}" alt="${item.activity_name || 'DigiCoders Kanpur Activity'}" loading="lazy" class="w-100 h-100 object-fit-cover">
+                            ${item.activity_name ? `<div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.75));"><small class="fw-semibold">${item.activity_name}</small></div>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+                const videoHtml = includeVideo ? `
+                    <div class="col" data-aos="zoom-in" data-aos-delay="${(items.length % 3) * 100}">
+                        <div class="gallery-item position-relative overflow-hidden rounded-4 shadow-sm" style="cursor:pointer;" onclick="openSuccessStoryModal('https://www.youtube.com/embed/Juq3J0xLpnA', 'DigiCoders Kanpur Campus')">
+                            <img src="https://img.youtube.com/vi/Juq3J0xLpnA/hqdefault.jpg" alt="DigiCoders Kanpur Video" loading="lazy" class="w-100 h-100 object-fit-cover">
+                            <div class="position-absolute top-50 start-50 translate-middle d-flex align-items-center justify-content-center rounded-circle bg-danger text-white shadow" style="width: 56px; height: 56px;">
+                                <i class="bi bi-play-fill fs-3 ms-1"></i>
+                            </div>
+                        </div>
+                    </div>
+                ` : '';
+                grid.innerHTML = photosHtml + videoHtml;
+            };
+
             fetch('https://thedigicoders.com/api/branch-activities?branch=kanpur')
                 .then(res => res.json())
                 .then(json => {
-                    const grid = document.getElementById('kanpur-gallery-grid');
-                    if (!grid || !json.status || !Array.isArray(json.data) || json.data.length === 0) return;
-                    grid.innerHTML = json.data.map((item, idx) => `
-                        <div class="col" data-aos="zoom-in" data-aos-delay="${(idx % 3) * 100}">
-                            <div class="gallery-item position-relative overflow-hidden rounded-4 shadow-sm">
-                                <img src="${item.image_url}" alt="${item.activity_name || 'DigiCoders Kanpur Activity'}" loading="lazy" class="w-100 h-100 object-fit-cover">
-                                ${item.activity_name ? `<div class="position-absolute bottom-0 start-0 end-0 p-3 text-white" style="background: linear-gradient(transparent, rgba(0,0,0,0.75));"><small class="fw-semibold">${item.activity_name}</small></div>` : ''}
-                            </div>
-                        </div>
-                    `).join('') + `
-                        <div class="col" data-aos="zoom-in" data-aos-delay="${(json.data.length % 3) * 100}">
-                            <div class="gallery-item position-relative overflow-hidden rounded-4 shadow-sm" style="cursor:pointer;" onclick="openSuccessStoryModal('https://www.youtube.com/embed/Juq3J0xLpnA', 'DigiCoders Kanpur Campus')">
-                                <img src="https://img.youtube.com/vi/Juq3J0xLpnA/hqdefault.jpg" alt="DigiCoders Kanpur Video" loading="lazy" class="w-100 h-100 object-fit-cover">
-                                <div class="position-absolute top-50 start-50 translate-middle d-flex align-items-center justify-content-center rounded-circle bg-danger text-white shadow" style="width: 56px; height: 56px;">
-                                    <i class="bi bi-play-fill fs-3 ms-1"></i>
-                                </div>
-                            </div>
-                        </div>
-                    `;
+                    if (!json.status || !Array.isArray(json.data)) return;
+                    allGalleryItems = json.data;
+
+                    const filterWrap = document.getElementById('kanpur-gallery-filters');
+                    if (filterWrap && Array.isArray(json.categories) && json.categories.length > 0) {
+                        const buttons = [{ id: 'all', category_name: 'All Photos' }, ...json.categories];
+                        filterWrap.innerHTML = buttons.map((cat, i) => `
+                            <button type="button" class="btn btn-sm rounded-pill px-3 py-2 fw-semibold gallery-filter-btn ${i === 0 ? 'btn-primary text-white' : 'btn-outline-secondary'}" data-category-id="${cat.id}">
+                                ${cat.category_name}
+                            </button>
+                        `).join('');
+
+                        filterWrap.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+                            btn.addEventListener('click', () => {
+                                filterWrap.querySelectorAll('.gallery-filter-btn').forEach(b => {
+                                    b.classList.remove('btn-primary', 'text-white');
+                                    b.classList.add('btn-outline-secondary');
+                                });
+                                btn.classList.remove('btn-outline-secondary');
+                                btn.classList.add('btn-primary', 'text-white');
+
+                                const catId = btn.dataset.categoryId;
+                                if (catId === 'all') {
+                                    renderGalleryItems(allGalleryItems, true);
+                                } else {
+                                    const filtered = allGalleryItems.filter(item => String(item.category_id) === String(catId));
+                                    renderGalleryItems(filtered, false);
+                                }
+                            });
+                        });
+                    }
+
+                    renderGalleryItems(allGalleryItems, true);
                 })
                 .catch(err => console.error('Branch gallery error:', err));
 
