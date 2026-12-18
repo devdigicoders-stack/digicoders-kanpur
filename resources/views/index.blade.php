@@ -413,9 +413,13 @@ digicoders summer training kanpur
                     <p class="text-secondary mb-3" style="line-height: 1.75; font-size: 1.05rem; text-align: justify;">
                         Welcome to <strong>DigiCoders Technologies</strong>, the premier <strong>Summer Training Company in Kanpur</strong>. We specialize in bridging the gap between academics and industry by providing intensive, hands-on <strong>software training in Kanpur</strong> tailored for future developers.
                     </p>
-                    <p class="text-secondary mb-4" style="line-height: 1.75; font-size: 1.05rem; text-align: justify;">
+                    <p class="text-secondary mb-3" style="line-height: 1.75; font-size: 1.05rem; text-align: justify;">
                         Our specialized industrial programs are perfectly designed for <strong>Diploma CS</strong> and <strong>B.Tech CS/IT</strong> students. From Laravel and Python to MERN stack and Flutter, we deliver 100% practical knowledge working on real-time live projects, ensuring you become a highly-skilled, job-ready software engineer.
                     </p>
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-3 bg-blue-subtle text-blue fw-semibold">
+                        <i class="bi bi-calendar-check-fill"></i>
+                        <span>Kanpur Branch Established: 16 Feb 2025</span>
+                    </div>
                     
                 </div>
             </div>
