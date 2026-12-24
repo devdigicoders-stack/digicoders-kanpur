@@ -64,7 +64,7 @@
                     <li class="nav-item"><a class="nav-link {{ Request::is('blog') || Request::is('blog/*') || Request::is('blogs') || Request::is('blogs/*') ? 'active' : '' }}" href="{{ url('/blogs') }}">Blogs</a></li>
                 </ul>
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <a href="https://thedigicoders.com/verify-certificate" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary rounded-pill px-3 py-2 fw-semibold">
+                    <a href="https://thedigicoders.com/verify-certificate" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary rounded-[6px] px-3 py-2 fw-semibold">
                         Verify Certificate <i class="bi bi-patch-check-fill ms-1"></i>
                     </a>
                     <a href="https://thedigicoders.com/registration" target="_blank" class="btn btn-enquiry">
