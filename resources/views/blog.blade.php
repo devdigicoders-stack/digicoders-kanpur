@@ -703,7 +703,10 @@
                                 </h4>
                                 <p class="blog-item-desc">${cleanDesc}</p>
                                 <div class="blog-item-footer">
-                                    <span class="small text-secondary"><i class="bi bi-person-fill text-blue"></i> DigiCoders</span>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="small text-secondary"><i class="bi bi-person-fill text-blue"></i> DigiCoders</span>
+                                        <span class="small text-secondary"><i class="bi bi-eye text-blue"></i> ${item.views_count ?? item.views ?? 0}</span>
+                                    </div>
                                     <a href="${detailUrl}" class="blog-read-btn">
                                         Read Post <i class="bi bi-arrow-right"></i>
                                     </a>

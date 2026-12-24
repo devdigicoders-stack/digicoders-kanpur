@@ -3778,7 +3778,10 @@ digicoders summer training kanpur
                                                     </h4>
                                                     <p class="blog-card-desc">${cleanDesc}</p>
                                                     <div class="blog-card-footer">
-                                                        <span class="text-secondary text-xs">${formatDate(item.date)}</span>
+                                                        <div class="d-flex align-items-center gap-2">
+                                                            <span class="text-secondary text-xs">${formatDate(item.date)}</span>
+                                                            <span class="text-secondary text-xs"><i class="bi bi-eye text-blue"></i> ${item.views_count ?? item.views ?? 0}</span>
+                                                        </div>
                                                         <a href="${detailUrl}" 
                                                            class="blog-card-btn">
                                                             Read Post <i class="bi bi-arrow-right"></i>

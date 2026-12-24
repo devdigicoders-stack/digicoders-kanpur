@@ -780,6 +780,7 @@
                                     <span class="blog-detail-tag {{ $badgeClass }} me-1">{{ $categoryLabel }}</span>
                                     <span class="text-nowrap"><i class="bi bi-person-circle text-blue"></i> By {{ $authorName }}</span>
                                     <span class="text-nowrap"><i class="bi bi-calendar3 text-blue"></i> {{ $formattedDate }}</span>
+                                    <span class="text-nowrap"><i class="bi bi-eye text-blue"></i> <span id="blogViewsCount">{{ $blog['views_count'] ?? $blog['views'] ?? 0 }}</span> Views</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-1 ms-auto text-nowrap">
                                     <span class="small text-secondary fw-semibold me-1" style="font-size: 0.8rem;">Share:</span>
@@ -1117,6 +1118,25 @@
             }
 
 
+            // Track Blog View Count
+            const blogId = {{ (int) ($blog['id'] ?? 0) }};
+            if (blogId > 0) {
+                fetch('https://thedigicoders.com/api/blogs/track-view', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ blog_id: blogId })
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.status && typeof data.views_count !== 'undefined') {
+                            const viewsEl = document.getElementById('blogViewsCount');
+                            if (viewsEl) {
+                                viewsEl.textContent = data.views_count;
+                            }
+                        }
+                    })
+                    .catch(err => console.warn('View tracking error:', err));
+            }
         });
     </script>
 </body>
